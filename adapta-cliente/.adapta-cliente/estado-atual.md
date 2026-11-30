@@ -1,16 +1,16 @@
 # Estado atual — Adapta Cliente
 
-- task_id: nenhuma (T-F4-004 concluída em 30/11/2026)
+- task_id: T-F4-005 (handoff com pacote mínimo para as áreas — SPEC-4-003, onda 5)
 - champion: Fábio
-- spec: 04_fase-atual/specs/spec-4-002-amostra-cobranca-conciliacao.md
-- etapa: sem_task
-- autorizacao_implementacao: confirmada 30/11/2026 — "Autorizo implementar a T-F4-004 com estas respostas": (1) quem confirma o pagamento é o próprio vendedor, com comprovante OPCIONAL; (2) o Financeiro confere no sistema dele; (3) divergência: o pedido espera; (4) os R$ 300 são registrados no sistema e aplicados no fechamento
-- teste_humano: APROVADO em 30/11 — "Está no ponto, pode concluir a T-F4-004". Em duas rodadas: a primeira aprovou o bloco e trouxe a consideração das formas de pagamento (BOLETO, CARTÃO ou PIX — nunca dinheiro; boleto o GESTOR registra, que confere o extrato; pagamento confirmado LIBERA O ENVIO); a segunda pediu SIMPLIFICAÇÃO do boleto ("basta apenas deixar um campo que o pagamento foi feito por boleto... com controle, mas simples e fácil de usar") e aprovou o resultado.
-- verificacao_automatica: passou — revalidação de fechamento do ciclo inteiro em **12/12** (cenário novo); TDD 54/54 + 17/17 (formas) + 9/9 (simplificação); migrations 0052–0055 conferidas **no schema**; índice anti-duplicidade comprovado no banco. v0.0.249 com QA verde.
-- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-11-30-1100-documento-nascido-fora-do-sistema.md
-- ultima_acao: T-F4-004 CONCLUÍDA (v0.0.242–249). Relatório em `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Caso real da Maria Erotides SA (COB-2026-0031) intocado: `observada`, sem pagamento, sem movimento.
-- proxima_acao: T-F4-005 (handoff com pacote mínimo para P&D, Regulatório, PCP e Produção) — aguardando autorização do champion; não abrir sozinho
-- atualizado_em: 2026-11-30T11:25:00-03:00
+- spec: 04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md
+- etapa: aguardando_autorizacao
+- autorizacao_implementacao: ausente — análise entregue em 30/11/2026, aguardando "posso implementar"
+- teste_humano: pendente
+- verificacao_automatica: pendente
+- aprendizado: pendente
+- ultima_acao: análise da T-F4-005 concluída e entregue (30/11) — 6 achados de estado real: não existe coleção de handoff, não existe papel de área (só vendedor/gestor/admin), nenhum usuário pertence a área, 33 alçadas e nenhuma de handoff, 129 aceites e todos de ensaio, 1 cobrança real (COB-2026-0031)
+- proxima_acao: aguardar autorização para implementar
+- atualizado_em: 2026-11-30T12:30:00-03:00
 
 ---
 ## Fechamento da Fase 3 (25/11)
@@ -20,6 +20,13 @@
 
 ---
 ## Fechamento da T-F4-004 (30/11)
-- Aceite: "Está no ponto, pode concluir a T-F4-004".
+- Aceite: "Está no ponto, pode concluir a T-F4-004". Relatório em `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Fase 4: 4/9.
 - Três defeitos meus corrigidos na execução: o índice único `idx_cobranca_por_amostra` da T-F4-003 **nunca existiu** no banco (gravações falhavam em silêncio) — agora existe e está conferido no schema; o ciclo do boleto foi construído sem necessidade e removido a pedido dele; o tipo de movimento `boleto` sobrou no schema e saiu na migration 0055.
 - No fechamento, meu primeiro teste reprovou 4 critérios em cadeia porque rodei "resolver pendência" com o **vendedor** — a alçada é **gestor**. Sistema certo, teste errado: refeito 12/12.
+
+---
+## Decisões abertas da T-F4-005 (perguntadas ao champion em 30/11)
+- Pacote mínimo por área (P&D/Laboratório, Regulatório/Qualidade, PCP, Produção): rascunho montado a partir do que o sistema já tem, aguardando correção dele.
+- Responsáveis de cada área e e-mail de cada um, para criar o acesso com a área certa.
+- Prazo padrão por área (ou um único enquanto não definirem).
+- Divisão de escopo com a T-F4-006: atraso, escalonamento, timeout e reabertura ficam na próxima task.
