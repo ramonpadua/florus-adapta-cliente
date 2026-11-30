@@ -4,12 +4,12 @@
 - champion: Fábio
 - spec: 04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md
 - etapa: aguardando_autorizacao
-- autorizacao_implementacao: ausente — análise entregue em 30/11/2026, aguardando "posso implementar"
+- autorizacao_implementacao: parcial — 30/11/2026 o champion escolheu "sim, mas antes vou corrigir o pacote mínimo": autoriza a implementação condicionada a receber o texto corrigido do pacote por área
 - teste_humano: pendente
 - verificacao_automatica: pendente
 - aprendizado: pendente
-- ultima_acao: análise da T-F4-005 concluída e entregue (30/11) — 6 achados de estado real: não existe coleção de handoff, não existe papel de área (só vendedor/gestor/admin), nenhum usuário pertence a área, 33 alçadas e nenhuma de handoff, 129 aceites e todos de ensaio, 1 cobrança real (COB-2026-0031)
-- proxima_acao: aguardar autorização para implementar
+- ultima_acao: análise da T-F4-005 entregue e formulário do pacote mínimo por área apresentado ao champion (4 campos pré-preenchidos com o rascunho, para correção em vez de digitação)
+- proxima_acao: receber o pacote mínimo corrigido por área e então implementar
 - atualizado_em: 2026-11-30T12:30:00-03:00
 
 ---
@@ -26,7 +26,7 @@
 
 ---
 ## Decisões abertas da T-F4-005 (perguntadas ao champion em 30/11)
-- Pacote mínimo por área (P&D/Laboratório, Regulatório/Qualidade, PCP, Produção): rascunho montado a partir do que o sistema já tem, aguardando correção dele.
-- Responsáveis de cada área e e-mail de cada um, para criar o acesso com a área certa.
+- Pacote mínimo por área: rascunho apresentado em formulário para correção dele — **aguardando resposta**.
+- Responsáveis de cada área e e-mail de cada um, para criar o acesso com a área certa — **próxima pergunta**, depois do pacote.
 - Prazo padrão por área (ou um único enquanto não definirem).
 - Divisão de escopo com a T-F4-006: atraso, escalonamento, timeout e reabertura ficam na próxima task.
