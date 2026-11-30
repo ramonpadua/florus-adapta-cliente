@@ -10,7 +10,7 @@
 - aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-11-30-1100-documento-nascido-fora-do-sistema.md
 - ultima_acao: T-F4-004 CONCLUÍDA (v0.0.242–249). Relatório em `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Caso real da Maria Erotides SA (COB-2026-0031) intocado: `observada`, sem pagamento, sem movimento.
 - proxima_acao: T-F4-005 (handoff com pacote mínimo para P&D, Regulatório, PCP e Produção) — aguardando autorização do champion; não abrir sozinho
-- atualizado_em: 2026-11-30T11:10:00-03:00
+- atualizado_em: 2026-11-30T11:25:00-03:00
 
 ---
 ## Fechamento da Fase 3 (25/11)
