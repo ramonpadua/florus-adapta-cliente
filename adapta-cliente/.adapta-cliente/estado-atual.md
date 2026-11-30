@@ -4,13 +4,13 @@
 - champion: Fábio
 - spec: 04_fase-atual/specs/spec-4-002-amostra-cobranca-conciliacao.md
 - etapa: aguardando_teste_humano
-- autorizacao_implementacao: confirmada 30/11/2026 — "Autorizo implementar a T-F4-004 com estas respostas": (1) quem confirma o pagamento é o próprio vendedor, com comprovante OPCIONAL; (2) o Financeiro confere no sistema dele; (3) divergência: o pedido espera; (4) os R$ 300 são registrados no sistema e aplicados no fechamento
-- teste_humano: pendente — roteiro de leitura de 5 passos entregue em 30/11
-- verificacao_automatica: passou — TDD **54/54 PASS** (scripts/tf4004-tdd.py) em cenário de ensaio próprio; v0.0.245 com QA ok; migration 0052 conferida NO SCHEMA (coleção movimentos_cobranca criada, 5 campos de pagamento em cobrancas, índice único por amostra criado DE VERDADE, 6 alçadas de dinheiro). ACHADO: o índice único `idx_cobranca_por_amostra` da T-F4-003 NUNCA existia no banco — o save falhava com as 10 linhas excedentes (valor 0) e o índice era descartado em silêncio; a proteção contra cobrar duas vezes não estava valendo. Corrigido na 0052: as excedentes passaram ao estado próprio `excedente_modelo_antigo` (nada apagado) e o índice único agora existe, com filtro.
+- autorizacao_implementacao: confirmada 30/11/2026 — "Autorizo implementar a T-F4-004 com estas respostas" (vendedor confirma, comprovante opcional; Financeiro confere no sistema dele; divergência = pedido espera; desconto registrado e aplicado no fechamento). CORREÇÃO do mesmo dia: formas de pagamento são PIX, BOLETO e CARTÃO DE CRÉDITO — nunca dinheiro; no boleto o gestor confere o extrato e registra; pagamento confirmado libera o envio da amostra.
+- teste_humano: aprovado em 30/11 na primeira rodada ("Tudo está conforme você descreveu") COM a consideração que corrigiu a regra de dinheiro; aguardando o teste da correção
+- verificacao_automatica: passou — correção de 30/11 provada em **17/17** (scripts/tf4004b-formas-boleto.py): dinheiro e transferência recusados, vendedor emite e envia o boleto mas NÃO confirma, gestor confirma o boleto, envio liberado ao confirmar, PIX e cartão aceitos. Anterior: TDD 54/54 em cenário próprio; v0.0.246 com QA ok; migrations 0052 e 0053 conferidas NO SCHEMA (movimentos_cobranca, campos de boleto e envio, formas pix/boleto/cartao_credito, índice único por amostra criado DE VERDADE, 6 alçadas de dinheiro).
 - aprendizado: pendente de captura ao concluir.
-- ultima_acao: T-F4-004 implementada em 30/11 (v0.0.242→245). Entrega: coleção `movimentos_cobranca` (o livro do dinheiro — uma linha por ato), 5 campos de pagamento em `cobrancas`, lista configurada de confirmadores em `config_cobranca`, 6 alçadas novas, hook `cobranca_movimentos.js` com 5 rotas (leitura do dinheiro, confirmar pagamento, pendência, crédito/reembolso, conciliação) e o bloco "Dinheiro desta amostra" dentro do cartão da Fila, logo abaixo da amostra aprovada.
-- proxima_acao: aguardar o teste humano do champion (roteiro de leitura de 5 passos) para concluir a T-F4-004
-- atualizado_em: 2026-11-30T08:45:00-03:00
+- ultima_acao: correção da consideração de 30/11 implementada (v0.0.246). Formas de pagamento passaram a PIX, boleto e cartão de crédito — `dinheiro`, `transferencia` e `outro` saíram do sistema. Boleto ganhou caminho próprio: o vendedor emite e registra o envio, o gestor confere o extrato e registra o pagamento (vendedor tentando confirmar boleto recebe 403 com o motivo). Pagamento confirmado grava `envio_liberado` e a rota `/cobranca/envio-amostra` responde se a amostra pode ser enviada.
+- proxima_acao: aguardar o teste humano da correção (formas de pagamento e caminho do boleto) para concluir a T-F4-004
+- atualizado_em: 2026-11-30T10:35:00-03:00
 
 ---
 ## Fechamento da Fase 3 (25/11)
