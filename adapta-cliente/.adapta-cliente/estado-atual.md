@@ -4,13 +4,13 @@
 - champion: Fábio
 - spec: 04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md
 - etapa: aguardando_autorizacao
-- autorizacao_implementacao: parcial — 30/11/2026 o champion escolheu "sim, mas antes vou corrigir o pacote mínimo": autoriza a implementação condicionada a receber o texto corrigido do pacote por área
+- autorizacao_implementacao: parcial — 03/12/2026 o champion decidiu "vou chamar os donos das áreas para responder o pacote": a implementação espera as respostas dos donos de P&D, Regulatório, PCP e Produção. Nada foi implementado.
 - teste_humano: pendente
 - verificacao_automatica: pendente
 - aprendizado: pendente
-- ultima_acao: análise da T-F4-005 entregue e formulário do pacote mínimo por área apresentado ao champion (4 campos pré-preenchidos com o rascunho, para correção em vez de digitação)
-- proxima_acao: receber o pacote mínimo corrigido por área e então implementar
-- atualizado_em: 2026-11-30T12:30:00-03:00
+- ultima_acao: 03/12/2026 — o champion optou por consultar os donos das áreas antes de definir o pacote mínimo; pedido de resposta por área preparado para ele encaminhar. Nenhuma alteração no produto.
+- proxima_acao: receber as respostas dos donos das áreas; se demorarem, o champion pode liberar a construção com os campos do pedido e corrigir na tela depois
+- atualizado_em: 2026-12-03T07:35:00-03:00
 
 ---
 ## Fechamento da Fase 3 (25/11)
@@ -25,8 +25,9 @@
 - No fechamento, meu primeiro teste reprovou 4 critérios em cadeia porque rodei "resolver pendência" com o **vendedor** — a alçada é **gestor**. Sistema certo, teste errado: refeito 12/12.
 
 ---
-## Decisões abertas da T-F4-005 (perguntadas ao champion em 30/11)
-- Pacote mínimo por área: rascunho apresentado em formulário para correção dele — **aguardando resposta**.
-- Responsáveis de cada área e e-mail de cada um, para criar o acesso com a área certa — **próxima pergunta**, depois do pacote.
-- Prazo padrão por área (ou um único enquanto não definirem).
-- Divisão de escopo com a T-F4-006: atraso, escalonamento, timeout e reabertura ficam na próxima task.
+## Aguardando para a T-F4-005 (aberto em 03/12/2026)
+- **Pacote mínimo de cada área** — pergunta encaminhada aos donos de P&D/Laboratório, Regulatório/Qualidade, PCP e Produção.
+- **Responsável de cada área + e-mail** — para criar o acesso da pessoa com a área certa (não existe papel de área no sistema; o acesso será por lista no cadastro).
+- **Prazo padrão por área** — ou um único enquanto não definirem.
+- **Divisão com a T-F4-006** — atraso, escalonamento, timeout e reabertura ficam na próxima task.
+- **Caminho alternativo se demorar:** construir com os campos que o pedido já tem e corrigir o texto na tela depois.
