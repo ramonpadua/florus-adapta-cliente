@@ -1,56 +1,52 @@
 # Estado atual — Adapta Cliente
 
-- task_id: **nenhuma ativa** (T-F4-005 concluída em 05/12/2026)
+- task_id: **T-F4-006** — atraso, timeout, escalonamento e reabertura de handoff (SPEC-4-003, onda 6)
 - champion: Fábio
-- etapa: **concluida**
-- proxima_task_sugerida: **T-F4-006** (atraso, timeout, escalonamento e reabertura de handoff) — depende de T-F4-005, concluída
-- atualizado_em: 2026-12-05T13:50:00-03:00
+- spec: 04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md
+- etapa: **aguardando_teste_humano**
+- autorizacao_implementacao: confirmada 05/12/2026 13:59 — "Autorizo implementar a T-F4-006 com as respostas do formulário": escala gestor + dono da área; escalonamento 1 dia após o prazo; expiração 3 dias após o prazo; prazo único de 5 dias nas 10 áreas; reabertura por gestor/admin e pelo dono da área
+- teste_humano: pendente — implementação entregue em 05/12/2026 (v0.0.267–274), aguardando o teste do Fábio
+- verificacao_automatica: passou — TDD 44/44 (`scripts/tf4006-tdd.py`); QA do Skip verde em 9 versões (v0.0.267–274); migrations 0061–0064 conferidas no schema; prova em tela em `artifacts/tf4006-tela-encaminhamentos.png` e `artifacts/tf4006-pedido-encaminhamento.png`
+- aprendizado: pendente (depois do aceite)
+- ultima_acao: T-F4-006 implementada — atraso, escalonamento, timeout, reabertura, ajuste de prazo e a tela Encaminhamentos; 3 defeitos reais encontrados e corrigidos (users.areas fechada, arquivado ocupando a vaga da área, escalada antes do prazo)
+- proxima_acao: Fábio executar o roteiro de teste humano e declarar o resultado — não concluir sem isso
+- atualizado_em: 2026-12-05T14:30:00-03:00
 
 ---
 
-## T-F4-005 — CONCLUÍDA (05/12/2026, v0.0.250–266)
+## T-F4-006 — IMPLEMENTADA, AGUARDANDO TESTE (05/12/2026, v0.0.267–274)
 
-- **spec:** `04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md`
-- **autorização:** 04/12/2026 — "Faça a implementação de todas as áreas." Ampliação sobre a SPEC: **10 áreas**, não as 4 do escopo.
-- **teste humano:** **APROVADO em duas rodadas.** 04/12 — "Teste e tudo funcionou como você previu" (com as duas considerações). 05/12 — **"Deu certo o teste do documento do regulatorio"**.
-- **verificação automática:** revalidação do zero **11/11** (ciclo e permissões) + **13/13** (documento e trava). Migrations **0056–0060 conferidas no schema**.
-- **aprendizado:** registrado abaixo.
-- **relatório:** `05_entregas/T-F4-005-handoff-pacote-minimo.md`
+**Respostas do champion (formulário de 05/12):** escala para gestor + dono da área · escalonamento 1 dia depois do prazo · expiração 3 dias depois do prazo · prazo único de 5 dias nas 10 áreas · reabre gestor/admin e o dono da área.
 
-### O que ficou
-Encaminhamento do pedido às **10 áreas** com pacote mínimo, responsável, prazo e **aceite obrigatório**; permissão por área. A **proposta vai no pacote**, montada de `propostas.blocos`+`produtos`. **Vendas, Financeiro e gestor** veem valor; as outras 8 não — e a trava é **do servidor**: área sem permissão recebe **403** ao pedir a versão com valores, com a tentativa na Trilha.
+**O que entrou:**
+- Migration 0061: estado `expirado`, carimbos (`escalado_em`, `escalado_para`, `motivo_escalonamento`, `escalonamentos`, `expira_em`, `expirado_em`, `reaberto_em`, `reaberto_por`, `motivo_reabertura`), coleção `config_handoff` semeada, `auditoria.handoff_id_ref`, prazo 5 nas 10 áreas, 3 alçadas.
+- Migration 0062: alçada `ajustar_prazo_handoff` (gestor) — a 0061 já estava aplicada.
+- Migration 0063: `users.areas` de `select` para `text` (a área é configurável; com select ninguém podia ser de área nova).
+- Migration 0064: o índice do encaminhamento ativo ignora `arquivado`.
+- Hooks: `handoff_atraso.js` (`/handoff-atrasos`, `/handoff/escalar`, `/handoff/reabrir`), `handoff_config.js` (`/handoff-config`, `/handoff/configurar`), `handoff_prazo.js` (`/handoff/ajustar-prazo`), `handoff_historico.js` (`/handoff-histórico`).
+- `handoff_areas.js`: atraso calculado no servidor dentro de `/handoff-pedido`.
+- Telas: `EncaminhamentosPainel` nova, no menu com contador; bloco de atraso/escalar/reabrir no cartão de cada área.
 
-### Pendências abertas (não bloqueiam o uso)
-1. **Lote e validade da amostra ACE-2026-0037** em branco — dado do champion; a tabela mostra "a definir".
-2. **Responsável e prazo padrão das 10 áreas** — sem responsável o sistema não encaminha e mostra pendência nomeada (desenho previsto, CA-4-015).
-3. Responsável do HND-2026-0014 com o texto de teste "Teste do nome da pessoa" — será trocado quando o dono da área for informado.
+**Defeitos meus encontrados no caminho:** `users.areas` fechada em select; arquivado bloqueando novo encaminhamento da área; botão Escalar habilitado antes do prazo; cabeçalho dizendo que 3 dias era o prazo (é a expiração); área de ensaio ativa aparecendo na tela dele; JSX do bloco quebrado em três edições.
 
-### Resíduo declarado
-Encaminhamentos de teste que EU criei no pedido real **20260929-0003** foram **arquivados**, não apagados: HND-2026-0006, 0011, 0012, 0013. Visível: apenas HND-2026-0014, do champion. Pedidos de prova `RV-*`/`RV2-*` arquivados no mesmo dia. Lista de pedidos: **2 vigentes** (20260929-0003 Maria, 20260921-0005 Florus).
+**Resíduo declarado:** encaminhamentos e pedidos de ensaio (`PROVA-T6-*`) arquivados; áreas `teste_t6_*` desativadas. Nada apagado.
 
----
-
-## APRENDIZADO — T-F4-005
-
-**Regra de negócio que fica:** a decisão do champion vale para o **artefato inteiro**, não para o pedaço que eu estava mexendo. Ele disse "áreas sem relação com comercial/financeiro não precisam de valores"; eu apliquei só ao bloco de *investimento* e o valor do sinal morava no bloco de *condições* — R$ 34.000 vazaram para o Regulatório. **Regra de bolso: procurar o NÚMERO no documento todo, não o título do bloco.**
-
-**Regra técnica que se repete:** marcador (`{{…}}`) no artefato entregue é **defeito**, nunca pendência de conteúdo. Ou preenche, ou não existe — com guarda final que não deixa sobrar.
-
-**A correção cria defeito novo:** ao tirar linhas de uma lista numerada e de um texto com total cravado, a numeração fura e o número mente. Contar, renumerar e remover título vazio fazem parte da correção, não são acabamento.
-
-**Resíduo de teste em dado real é dívida:** eu criei encaminhamentos, digitei nomes de teste e deixei `users.areas` preenchido no vendedor de teste. Um usuário de teste com área é **furo na prova de permissão** — foi o que fez um teste meu passar pelo motivo errado. Limpar resíduo é parte de entregar.
+**Relatório:** `05_entregas/T-F4-006-handoff-atraso-timeout-reabertura.md` (publicado).
 
 ---
 
-## Histórico recente
+## Publicação (estado em 05/12)
 
-### T-F4-004 — CONCLUÍDA 30/11 (v0.0.242–249)
-Pagamento, pendência e conciliação. Relatório: `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Fase 4 foi a **4/9**.
-
-### Fase 3 — FECHADA 25/11
-Revisão do consultor (Ramon Pádua): 8/8 evidências conferidas, `check-fase-3.md` assinado, arquivada em `05_entregas/fase-3/`.
+- **Publicado no repositório:** este estado e o relatório da task.
+- **Atualizado no clone, AINDA NÃO publicado:** `04_fase-atual/fase.md` (marcação da T-F4-006 e as respostas dele), `STATUS.md` (bloco de 05/12) e `changelog.md` (entrada da task). Publicar **um arquivo por commit**, conferindo o `size` da resposta com o `wc -c` local.
 
 ---
+
+## Histórico
+
+- T-F4-005 concluída 05/12 (v0.0.250–266) — `05_entregas/T-F4-005-handoff-pacote-minimo.md`.
+- T-F4-004 concluída 30/11 · T-F4-003 27/11 · T-F4-002 26/11 · T-F4-001 26/11.
+- Fase 3 fechada 25/11 pelo consultor (Ramon Pádua), arquivada em `05_entregas/fase-3/`.
 
 ## Contagem da fase
 
@@ -60,10 +56,10 @@ Revisão do consultor (Ramon Pádua): 8/8 evidências conferidas, `check-fase-3.
 | T-F4-002 · lembrete, adiar, encerrar, reabrir | concluída 26/11 |
 | T-F4-003 · aceite de amostra e cobrança | concluída 27/11 |
 | T-F4-004 · pagamento e conciliação | concluída 30/11 |
-| **T-F4-005 · handoff com pacote mínimo** | **concluída 05/12** |
-| T-F4-006 · atraso, timeout, escalonamento | a iniciar |
+| T-F4-005 · handoff com pacote mínimo | concluída 05/12 |
+| **T-F4-006 · atraso, timeout, escalonamento** | **implementada, aguardando teste 05/12** |
 | T-F4-007 · chave estável de destinatário | a iniciar |
 | T-F4-008 · demonstração do ciclo real | a iniciar |
 | T-F4-009 · revisão do consultor | a iniciar |
 
-**Fase 4: 5 de 9 (56%).**
+**Fase 4: 5 de 9 concluídas; a 6ª implementada e aguardando o teste.**
