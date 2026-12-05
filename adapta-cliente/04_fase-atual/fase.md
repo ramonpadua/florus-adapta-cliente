@@ -25,21 +25,21 @@ Cada linha é uma tarefa da Jornada de Execução. **O detalhe narrativo de cada
   > Teste humano: roteiro passo a passo com os rótulos conferidos na tela — envio registrado → próxima ação criada → fila mostrando a oportunidade → atraso destacado — terminando no seu aceite. Uma etapa por vez.
   > Depende de: T-F3-006 e T-F3-008 (o envio registrado e a demonstração com caso real já provados na Fase 3). **Concluída 26/11 — `05_entregas/T-F4-001-proxima-acao-fila-oportunidades.md`.**
 
-- [ ] Lembrete, adiamento com motivo, encerramento e reabertura @Fábio !03/12/2026 <!-- id:f4b2c3d6-0002-4b02-8a02-000000000002 -->
+- [x] Lembrete, adiamento com motivo, encerramento e reabertura @Fábio !03/12/2026 <!-- id:f4b2c3d6-0002-4b02-8a02-000000000002 -->
   > Task T-F4-002 (SPEC-4-001, onda 2). O que já existe: a próxima ação nasce do envio e a fila mostra quem está parado (T-F4-001). O que vai existir no Skip: o lembrete da próxima ação aparece para o dono dela; adiar exige motivo e fica na trilha (nada some em silêncio); encerrar uma oportunidade de follow-up exige motivo; e o que foi encerrado pode ser reaberto, com o histórico inteiro preservado.
   > Por que é útil: adiamento sem motivo e encerramento sem rastro são as duas formas de uma proposta sumir sem ninguém decidir nada.
   > O que falta saber com você: como o lembrete chega (só na tela do sistema ou também por outro canal que vocês já usam) e quem pode adiar e reabrir — o vendedor dono, o gestor ou os dois.
   > Teste humano: roteiro com adiar (motivo obrigatório) → lembrete visível → encerrar com motivo → reabrir, cada passo com o resultado esperado e a trilha mostrando tudo.
-  > Depende de: T-F4-001 (a próxima ação e a fila precisam existir primeiro).
+  > Depende de: T-F4-001 (a próxima ação e a fila precisam existir primeiro). **Concluída 26/11 — `05_entregas/T-F4-002-lembrete-adiar-encerrar-reabrir.md`.**
 
-- [ ] Aceite de amostra e cobrança observada @Fábio !07/12/2026 <!-- id:f4b2c3d6-0003-4b02-8a02-000000000003 -->
+- [x] Aceite de amostra e cobrança observada @Fábio !07/12/2026 <!-- id:f4b2c3d6-0003-4b02-8a02-000000000003 -->
   > Task T-F4-003 (SPEC-4-002, onda 3). O que já existe e está decidido: a tabela de amostras aprovadas dentro da proposta (pré-preenchida e editável); a ordem do processo comercial corrigida por você na T-F3-008 — a proposta serve para o cliente ver o VALOR, a amostra vem depois da aprovação dos valores, o aceite vem depois do teste — e lote/validade são alerta, não bloqueio. O que vai existir no Skip: o ACEITE da amostra (a cliente aprovou o teste) registrado com quem aprovou, quando e o que foi aprovado; e o registro da COBRANÇA observada — o escopo fala de R$ 300,00 por amostra, valor a confirmar com você na task, porque número de dinheiro não se inventa nem se copia de escopo velho sem perguntar.
   > Por que é útil: hoje o teste da amostra e a cobrança dele vivem fora do sistema; quando o cliente paga ou não paga, ninguém tem rastro.
   > O que falta saber com você: o valor e a regra da cobrança hoje (por amostra ou por pedido? o R$ 300,00 do escopo ainda vale?), quem registra (o vendedor? o gestor?) e em que momento — junto do aceite ou depois.
   > Pedido de arquivo: quando a Maria Erotides (ou o caso que estiver na fila) aprovar o teste e houver pagamento, o comprovante — print, foto ou PDF — vem pelo clipe aqui no Maestro; papel fotografado serve.
   > Regra: amostra só avança com aceite e registro financeiro; cobrança duplicada é negada; rollback preserva o aceite e o pagamento já registrados.
   > Teste humano: roteiro com aceitar a amostra → registrar a cobrança → tentar registrar de novo (negado com motivo) → registrar pendência em vez de pagamento, cada passo conferido na tela.
-  > Depende de: T-F4-001 (a amostra entra pela oportunidade que já está na fila).
+  > Depende de: T-F4-001 (a amostra entra pela oportunidade que já está na fila). **Concluída 27/11 — `05_entregas/T-F4-003-aceite-amostra-cobranca.md`.**
 
 - [x] Pagamento, pendência e conciliação com o Financeiro @Fábio !09/12/2026 <!-- id:f4b2c3d6-0004-4b02-8a02-000000000004 -->
   > Task T-F4-004 (SPEC-4-002, onda 4). O que vai existir no Skip: os estados do dinheiro da amostra — cobrança observada, pagamento confirmado, pendência com dono e prazo, crédito e reembolso — e a conciliação com o Financeiro. Dependência condicional dita pelo escopo: enquanto o Financeiro não confirmar método, acesso e responsável, o sistema REGISTRA e o Financeiro confere fora; integração de verdade com sistema do Financeiro é gate do consultor, não se presume.
@@ -58,11 +58,13 @@ Cada linha é uma tarefa da Jornada de Execução. **O detalhe narrativo de cada
   > Teste humano: roteiro com handoff enviado → aceito por uma área → recusado por outra → retorno ao responsável, com o papel sem permissão barrado (prova negativa). **Aceite declarado em duas rodadas: 04/12 ("Teste e tudo funcionou como você previu") e 05/12 ("Deu certo o teste do documento do regulatorio").** **Concluída 05/12 (v0.0.250–266) — `05_entregas/T-F4-005-handoff-pacote-minimo.md`.**
   > **Pendências abertas no fechamento (não bloqueiam o uso):** (a) lote e validade da amostra ACE-2026-0037 em branco — dado do champion; a tabela mostra "a definir"; (b) responsável e prazo padrão de cada uma das 10 áreas — sem eles o sistema não encaminha e mostra pendência nomeada; (c) o responsável do encaminhamento HND-2026-0014 está com o texto de teste "Teste do nome da pessoa" e será corrigido quando o dono da área for informado.
 
-- [ ] Atraso, timeout, escalonamento e reabertura de handoff @Fábio !15/12/2026 <!-- id:f4b2c3d6-0006-4b02-8a02-000000000006 -->
+- [x] Atraso, timeout, escalonamento e reabertura de handoff @Fábio !15/12/2026 <!-- id:f4b2c3d6-0006-4b02-8a02-000000000006 -->
   > Task T-F4-006 (SPEC-4-003, onda 6). O que vai existir no Skip: atraso de handoff gera alerta e ESCALONAMENTO — para quem e depois de quanto tempo, você decide na task; handoff sem resposta (timeout) tem tratamento explícito em vez de ficar parado; reabertura de handoff com trilha; e o papel sem permissão não altera preço, conteúdo, aceite ou status de outra área (prova negativa na tela).
   > Por que é útil: hoje um encaminhamento que ninguém respondeu só é percebido quando o cliente liga reclamando.
   > O que falta saber com você: para quem escala (o gestor comercial? você?) e depois de quantos dias sem resposta; e se cada área tem um prazo diferente.
   > Teste humano: roteiro com handoff atrasado → alerta e escalonamento → timeout → reabertura, e a tentativa de uma área alterar status de outra barrada com motivo.
+  > **Respostas do champion (05/12/2026):** escala para **gestor + dono da área** · escalonamento **1 dia** depois do prazo · expiração **3 dias** depois do prazo · prazo **único de 5 dias** nas 10 áreas · reabre **gestor/admin e o dono da área**. Todos parametrizados em `config_handoff`, com motivo e Trilha na troca.
+  > **Concluída 05/12/2026 (v0.0.267–274) — `05_entregas/T-F4-006-handoff-atraso-timeout-reabertura.md`.** Aceite do champion: **"Funcionou"**, depois do roteiro em tela com o atraso, a escalada e o histórico. TDD **44/44**; migrations **0061–0064** conferidas no schema; tela **Encaminhamentos** no menu com contador.
   > Depende de: T-F4-005 (o handoff e o aceite por área precisam existir).
 
 - [ ] Corrigir a idempotência de envio (pendência P3 da Fase 3) @Fábio !16/12/2026 <!-- id:f4b2c3d6-0007-4b02-8a02-000000000007 -->
