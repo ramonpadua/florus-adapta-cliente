@@ -1,65 +1,69 @@
 # Estado atual — Adapta Cliente
 
-- task_id: T-F4-005 (handoff com pacote mínimo para as áreas — SPEC-4-003, onda 5)
+- task_id: **nenhuma ativa** (T-F4-005 concluída em 05/12/2026)
 - champion: Fábio
-- spec: 04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md
-- etapa: aguardando_teste_humano (documento aprovado; faltam responsáveis e prazos das áreas)
-- autorizacao_implementacao: confirmada 04/12/2026 — "Faça a implementação de todas as áreas." Ampliação autorizada sobre a SPEC-4-003: **10 áreas**, não as 4 do escopo.
-- teste_humano: **APROVADO em duas rodadas.**
-  - 04/12: "Teste e tudo funcionou como você previu" — com as duas considerações (proposta no pacote; áreas sem relação comercial/financeiro sem valores).
-  - 05/12: **"Deu certo o teste do documento do regulatorio"** — o documento entregue à área saiu correto depois das correções de vazamento e do marcador.
-- verificacao_automatica: passou — 18/18 na bateria principal (envio, duplicidade, pendência nomeada, pacote e prazo, permissão por área, aceite, recusa com motivo, conclusão, trilha) + prova da trava: área operacional pedindo `versao=com_valor` recebe **403** e a tentativa vai à Trilha como `negado`. Migrations 0056–0059 conferidas no schema. **v0.0.264** com QA verde.
-- aprendizado: pendente
-- ultima_acao: documento do encaminhamento corrigido e aprovado (v0.0.261–264).
-- proxima_acao: receber do champion o **lote e a validade da amostra ACE-2026-0037** e os **responsáveis/prazos das 10 áreas**; depois fechar a task
-- atualizado_em: 2026-12-05T13:45:00-03:00
+- etapa: **concluida**
+- proxima_task_sugerida: **T-F4-006** (atraso, timeout, escalonamento e reabertura de handoff) — depende de T-F4-005, concluída
+- atualizado_em: 2026-12-05T13:50:00-03:00
 
 ---
-## O DOCUMENTO ENTREGUE — regra final (aprovada 05/12/2026)
-Duas versões gravadas SEMPRE; a RLS decide quem lê cada uma (`handoff_documentos`):
-- `com_valor` → gestor, admin, Vendas, Financeiro
-- `sem_valor` → gestor, admin e a própria área
 
-O que a versão SEM valor não pode conter, **em nenhum bloco**:
-- o bloco de investimento inteiro;
-- qualquer linha com `R$`, valor monetário, "sinal", "pagamento", "crédito", "valor restante", "parcela", "PIX", "favorecido";
-- o objetivo de custo dos produtos.
+## T-F4-005 — CONCLUÍDA (05/12/2026, v0.0.250–266)
 
-E o documento NUNCA pode conter:
-- marcador `{{…}}` cru — `{{amostras_aprovadas}}` vira tabela; sobra é trocada por "(a preencher)";
-- lista numerada com buraco — renumera e o texto "em N etapas" acompanha a contagem;
-- título em maiúsculas que perdeu todo o conteúdo abaixo (o "PIX por CNPJ" órfão).
+- **spec:** `04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md`
+- **autorização:** 04/12/2026 — "Faça a implementação de todas as áreas." Ampliação sobre a SPEC: **10 áreas**, não as 4 do escopo.
+- **teste humano:** **APROVADO em duas rodadas.** 04/12 — "Teste e tudo funcionou como você previu" (com as duas considerações). 05/12 — **"Deu certo o teste do documento do regulatorio"**.
+- **verificação automática:** revalidação do zero **11/11** (ciclo e permissões) + **13/13** (documento e trava). Migrations **0056–0060 conferidas no schema**.
+- **aprendizado:** registrado abaixo.
+- **relatório:** `05_entregas/T-F4-005-handoff-pacote-minimo.md`
 
-**Rota `/handoff/regerar-documento`** (gestor/admin) reescreve o documento de encaminhamentos já enviados.
+### O que ficou
+Encaminhamento do pedido às **10 áreas** com pacote mínimo, responsável, prazo e **aceite obrigatório**; permissão por área. A **proposta vai no pacote**, montada de `propostas.blocos`+`produtos`. **Vendas, Financeiro e gestor** veem valor; as outras 8 não — e a trava é **do servidor**: área sem permissão recebe **403** ao pedir a versão com valores, com a tentativa na Trilha.
 
----
-## Defeitos meus encontrados nesta task (todos corrigidos)
-1. `select areas` em `users` com `maxSelect: 20` e `values: []` — o PocketBase recusa. Passou a uma área por pessoa.
-2. `matriz_alcadas` exige `superficie` — as 4 alçadas novas nasceram sem ela.
-3. `sort '-created'` em coleções sem carimbos — a lição da T-F4-003 voltando; migration 0058.
-4. **Esqueci de publicar o hook depois da migration** — rota respondia 404.
-5. **Arquivo grande trunca ao publicar** — dividido em 3 hooks pequenos.
-6. **Gravava só UMA versão do documento** — "Ver com valores" não tinha o que abrir.
-7. **VAZAMENTO DE DINHEIRO (o mais grave):** o bloco de CONDIÇÕES levava R$ 34.000,00 e R$ 8.500,00 para a área operacional. Eu limpava só o bloco de investimento. Corrigido: `tiraDinheiro()` percorre TODO bloco.
-8. **Marcador `{{amostras_aprovadas}}` saía cru** no documento entregue.
-9. **A correção criou dois defeitos:** numeração do escopo com buraco (1,2,3,4,5,7,8…) e "em 20 etapas" cravado; e título "PIX por CNPJ" órfão. Ambos corrigidos.
-10. **Afirmei um estado errado:** disse ao champion que ainda não havia regerado o documento, já tendo regerado.
+### Pendências abertas (não bloqueiam o uso)
+1. **Lote e validade da amostra ACE-2026-0037** em branco — dado do champion; a tabela mostra "a definir".
+2. **Responsável e prazo padrão das 10 áreas** — sem responsável o sistema não encaminha e mostra pendência nomeada (desenho previsto, CA-4-015).
+3. Responsável do HND-2026-0014 com o texto de teste "Teste do nome da pessoa" — será trocado quando o dono da área for informado.
+
+### Resíduo declarado
+Encaminhamentos de teste que EU criei no pedido real **20260929-0003** foram **arquivados**, não apagados: HND-2026-0006, 0011, 0012, 0013. Visível: apenas HND-2026-0014, do champion. Pedidos de prova `RV-*`/`RV2-*` arquivados no mesmo dia. Lista de pedidos: **2 vigentes** (20260929-0003 Maria, 20260921-0005 Florus).
 
 ---
-## Aguardando do champion
-- **Lote e a validade da amostra ACE-2026-0037** (hoje a tabela mostra "a definir"). O passo 1 do próprio escopo exige esse dado; não pode ser inventado.
-- **Responsável de cada uma das 10 áreas** (nome) e **e-mail** de quem for usar o sistema.
-- **Prazo padrão por área** (em dias), ou um único provisório.
-- Sem responsável, o sistema **não encaminha** e mostra a área como pendência nomeada — desenho previsto (CA-4-015).
+
+## APRENDIZADO — T-F4-005
+
+**Regra de negócio que fica:** a decisão do champion vale para o **artefato inteiro**, não para o pedaço que eu estava mexendo. Ele disse "áreas sem relação com comercial/financeiro não precisam de valores"; eu apliquei só ao bloco de *investimento* e o valor do sinal morava no bloco de *condições* — R$ 34.000 vazaram para o Regulatório. **Regra de bolso: procurar o NÚMERO no documento todo, não o título do bloco.**
+
+**Regra técnica que se repete:** marcador (`{{…}}`) no artefato entregue é **defeito**, nunca pendência de conteúdo. Ou preenche, ou não existe — com guarda final que não deixa sobrar.
+
+**A correção cria defeito novo:** ao tirar linhas de uma lista numerada e de um texto com total cravado, a numeração fura e o número mente. Contar, renumerar e remover título vazio fazem parte da correção, não são acabamento.
+
+**Resíduo de teste em dado real é dívida:** eu criei encaminhamentos, digitei nomes de teste e deixei `users.areas` preenchido no vendedor de teste. Um usuário de teste com área é **furo na prova de permissão** — foi o que fez um teste meu passar pelo motivo errado. Limpar resíduo é parte de entregar.
 
 ---
-## Resíduo declarado no pedido real
-- Encaminhamentos criados por MIM em teste no pedido 20260929-0003 (PCP, Financeiro, Produção, Regulatório). Um deles consta como **recusado com motivo "Faltou a proposta"** — a recusa foi minha, testando antes de a proposta existir. Não apagar: a retenção impede; a correção é registrar na Trilha.
+
+## Histórico recente
+
+### T-F4-004 — CONCLUÍDA 30/11 (v0.0.242–249)
+Pagamento, pendência e conciliação. Relatório: `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Fase 4 foi a **4/9**.
+
+### Fase 3 — FECHADA 25/11
+Revisão do consultor (Ramon Pádua): 8/8 evidências conferidas, `check-fase-3.md` assinado, arquivada em `05_entregas/fase-3/`.
 
 ---
-## Fechamento da T-F4-004 (30/11)
-- Aceite: "Está no ponto, pode concluir a T-F4-004". Relatório em `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`. Fase 4: 4/9.
 
----
-## Fechamento da Fase 3 (25/11)
-- Revisão do consultor (Ramon Pádua): 8/8 evidências e aceites conferidos; check-fase-3.md assinado; Fase 3 arquivada em 05_entregas/fase-3/.
+## Contagem da fase
+
+| Task | Estado |
+|---|---|
+| T-F4-001 · próxima ação e fila | concluída 26/11 |
+| T-F4-002 · lembrete, adiar, encerrar, reabrir | concluída 26/11 |
+| T-F4-003 · aceite de amostra e cobrança | concluída 27/11 |
+| T-F4-004 · pagamento e conciliação | concluída 30/11 |
+| **T-F4-005 · handoff com pacote mínimo** | **concluída 05/12** |
+| T-F4-006 · atraso, timeout, escalonamento | a iniciar |
+| T-F4-007 · chave estável de destinatário | a iniciar |
+| T-F4-008 · demonstração do ciclo real | a iniciar |
+| T-F4-009 · revisão do consultor | a iniciar |
+
+**Fase 4: 5 de 9 (56%).**
