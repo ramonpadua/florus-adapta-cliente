@@ -67,11 +67,13 @@ Cada linha é uma tarefa da Jornada de Execução. **O detalhe narrativo de cada
   > **Concluída 05/12/2026 (v0.0.267–274) — `05_entregas/T-F4-006-handoff-atraso-timeout-reabertura.md`.** Aceite do champion: **"Funcionou"**, depois do roteiro em tela com o atraso, a escalada e o histórico. TDD **44/44**; migrations **0061–0064** conferidas no schema; tela **Encaminhamentos** no menu com contador.
   > Depende de: T-F4-005 (o handoff e o aceite por área precisam existir).
 
-- [ ] Corrigir a idempotência de envio (pendência P3 da Fase 3) @Fábio !16/12/2026 <!-- id:f4b2c3d6-0007-4b02-8a02-000000000007 -->
+- [x] Corrigir a idempotência de envio (pendência P3 da Fase 3) @Fábio !16/12/2026 <!-- id:f4b2c3d6-0007-4b02-8a02-000000000007 -->
   > Task T-F4-007 (SPEC-4-004, onda 7). O que já existe e está decidido: na T-F3-008 o envio duplicado para a mesma pessoa foi marcado com a ação `marcar_duplicado` (marca sem apagar — ENV-2026-0011 marcado, ENV-2026-0012 é o válido), e ficou registrada a pendência P3: a regra de idempotência compara o destinatário como TEXTO LIVRE, então "Maria Erotides" e "Maria — Gerente de Compras" passam como duas pessoas diferentes. A regra em si NÃO foi corrigida na Fase 3.
   > O que vai existir no Skip: chave ESTÁVEL de destinatário. As duas saídas que a Fase 3 deixou em avaliação: (A) vincular o envio ao contato do pedido (a pessoa já cadastrada), ou (B) comparar por telefone/e-mail. Você escolhe com o Maestro na task; qualquer API, custo ou credencial nova é gate do consultor antes de qualquer construção.
   > Por que é útil: idempotência por texto digitado à mão não é idempotência — é a mesma pendência voltando com outro nome.
   > Teste humano: roteiro com o mesmo envio para a mesma pessoa escrita de dois jeitos → UM registro só, com a negativa visível na segunda tentativa.
+  > **Escolha do champion (05/12/2026):** *"Escolho A — vincular ao contato do pedido, com telefone/e-mail como rede"*.
+  > **Concluída 06/12/2026 (v0.0.275–278) — `05_entregas/T-F4-007-idempotencia-envio.md`.** Aceite: **"Pode concluir a T-F4-007"**. A chave do destinatário é calculada no servidor a partir do **contato do pedido**, com nome, telefone ou e-mail como reconhecimento; quem não é o contato entra como **outro destinatário declarado**, com chave própria. O índice único deixou de ser por texto. TDD **24/24**, com o defeito provado antes (RED 3/3) e o caso real da Maria provado depois (nova tentativa de envio da 2026-0077 negada apontando o ENV-2026-0012); migrations **0065–0066** conferidas no schema; QA verde em v0.0.275–278.
   > Depende de: T-F3-008 (a pendência P3 registrada) — pode rodar em paralelo com as tasks de handoff.
 
 - [ ] Demonstrar o ciclo completo pós-envio com caso real e fechar a Fase 4 @Fábio !18/12/2026 <!-- id:f4b2c3d6-0008-4b02-8a02-000000000008 -->
