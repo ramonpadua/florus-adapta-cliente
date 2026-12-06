@@ -1,0 +1,10 @@
+event_id,created,acao,superficie_campo,objeto_ref,ator_papel,ator_id,antes,depois,motivo,versao,resultado
+ev-mxbwutn8-0w8tok,2026-12-06 14:02:20.948Z,aceitar_handoff,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,enviado,aceito,Decisão da área Regulatório / Qualidade,0,permitido
+ev-mxbwutm1-ljwah9,2026-12-06 14:02:20.905Z,enviar_handoff,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,,enviado,Encaminhado para Regulatório / Qualidade — responsável Fabio Sacheto,0,permitido
+ev-mxbwutjq-qoe7m3,2026-12-06 14:02:20.822Z,confirmar_pagamento_amostra,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,observada,confirmada,Pagamento confirmado: R$ 300.00 via pix,0,permitido
+ev-mxbwuti0-ty7vze,2026-12-06 14:02:20.760Z,registrar_aceite_amostra,amostra,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,,item-demo r1 aprovada (cobrada),Aceite da amostra ACE-2026-0131 registrado (por Helena Demonstração),0,permitido
+ev-mxbwutfj-v10um1,2026-12-06 14:02:20.671Z,criar_followup,prazo_em,CICLO-F4-008-1796565740,sistema,qw7wuixgzkpemxo,,2026-12-09,Próxima ação criada pelo envio ENV-2026-0035 (prazo de 3 dias),1,permitido
+ev-mxbwutfh-gc10vi,2026-12-06 14:02:20.669Z,registrar_envio,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,,enviado,Envio registrado por whatsapp para Helena Demonstração · 2026-0092,1,sucesso
+ev-mxbwutem-sxel6z,2026-12-06 14:02:20.638Z,revisar_proposta,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,rascunho,revisada,"Proposta do caso de demonstração da T-F4-008, revisada para o envio.",1,permitido
+ev-mxbwutdx-15huud,2026-12-06 14:02:20.613Z,montar_proposta,estado,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,,rascunho v1 · 2026-0092,Montagem da proposta a partir do pedido CICLO-F4-008-1796565740,1,permitido
+ev-mxbwutcl-lg283r,2026-12-06 14:02:20.565Z,criar,,CICLO-F4-008-1796565740,admin,qw7wuixgzkpemxo,,CICLO-F4-008-1796565740,,1,permitido
