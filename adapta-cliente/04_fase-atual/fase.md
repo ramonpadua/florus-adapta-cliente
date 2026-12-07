@@ -1,89 +1,80 @@
-# Fase 4 — Tarefas
+# Fase 5 — Fechamento comercial, governança e validação
 
-<!-- fase-format:2 -->
+**Liberada por decisão do consultor em 07/12/2026.** Avance no sistema existente: não reconstrua as fases anteriores. O Maestro executa uma tarefa por vez e o Fábio testa e confirma antes de seguir. Falha mantém a tarefa aberta. Decisões e pendências da F4 seguem abaixo e na SPEC de validação.
 
-Cada linha é uma tarefa da Jornada de Execução. **O detalhe narrativo de cada task concluída vai no relatório correspondente em `05_entregas/`** — aqui fica o contrato: título, responsável, prazo, id e o texto que vale na conversa com o champion.
+**Regra de continuidade:** trabalhe na versão vigente do sistema do Fábio; o código vinculado ao projeto é mais antigo que a versão relatada nos registros. Antes de tocar no código, confirme qual projeto está realmente em uso. Não sobrescreva, reverta nem publique a versão antiga. A primeira demonstração não exige acessar dados reais. Isso não implica falha da prévia nem impede conversar e testar um exemplo fictício.
 
-```
-- [ ] Título da tarefa @responsável !30/09/2026 #projeto [interno]   <!-- id:… -->
-      > descrição da tarefa, uma ou mais linhas
-```
+**O que já está decidido:** 10 áreas; prazo de 5 dias; cobrança padrão de R$ 300 por kit quando aplicável; segunda amostra não cobrada; conferência financeira externa; envio manual registrado; comprovante opcional. Não perguntar isso de novo. Uma pergunta por vez no chat do Maestro; pedir anexo somente pelo clipe do próprio Maestro quando necessário.
 
-| marcador | legenda |
-|---|---|
-| `@` | responsável |
-| `!` | prazo |
-| `#` | projeto/etiqueta |
+## Tasks
 
-## Tarefas
+| ID | Task | Dono | SPEC | Critério | Recorte da prova | Evidência esperada | Pré-condições | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-F5-01 | Mostrar o que falta para fechar uma oportunidade | @Maestro | 5-001 | Cartão de prontidão em cenário sintético; não é integração | Dois cenários visíveis sem alterações | Evidência e aceite de Fábio | F4 encerrada; ambiente de demonstração | Elegível |
+| T-F5-02 | Ligar a visão às informações permitidas do sistema | @Maestro | 5-001 | Visão consulta fontes existentes com acesso permitido | Fonte, permissão e ausência de dados conferidas | Evidência e aceite de Fábio | T01 aceita; versão vigente identificada | Depois da T01 |
+| T-F5-03 | Conferir valores da amostra e recebimentos das áreas | @Maestro | 5-001 | Divergências ficam pendentes e descontos respeitam regra confirmada | Cenário compatível e divergente com dono | Evidência e aceite de Fábio | T02; definições do Fábio e Financeiro | Condicionada |
+| T-F5-04 | Registrar aceite final e fechamento humano | @Maestro | 5-001 | Registro vincula aceite, valores e áreas pertinentes sem duplicar | Sem aceite não fecha; com provas decisão auditada | Evidência e aceite de Fábio | T03; regras e alçadas confirmadas | Condicionada |
+| T-F5-05 | Mostrar indicadores com fonte e cobertura | @Maestro | 5-001 | Indicadores calculáveis com fonte e lacunas visíveis | Reconciliação de um cálculo e de uma lacuna | Evidência e aceite de Fábio | Fontes e fórmulas identificadas | Condicionada |
+| T-F5-06 | Avaliar qualidade comercial e regulatória | @Maestro | 5-002 | Apontar pendências sem ação autônoma | Teste de falta de fonte e falha de acesso | Evidência e aceite de Fábio | Fontes, métrica e responsáveis definidos | Condicionada |
+| T-F5-07 | Revalidar entrada, catálogo e cálculo | @Maestro | 5-003 | Regressão de F1 e F2 com cenários positivos e negativos | Checklist por requisito e evidência | Evidência e aceite de Fábio | T01; ambiente de teste adequado | Elegível após T01 |
+| T-F5-08 | Revalidar proposta e encaminhamentos | @Maestro | 5-003 | Prova F3/F4, permissões e recuperação | Teste de atraso, reabertura, recusa e valores | Evidência e aceite de Fábio | T01; ambiente de teste adequado | Elegível após T01 |
+| T-F5-09 | Demonstrar o percurso das cinco fases | @Maestro | 5-003 | Fluxo completo com faltas e decisões identificadas | Evidência por etapa e negativa de fechamento indevido | Evidência e aceite de Fábio | T02–T04 e regressões aplicáveis | Condicionada |
+| T-F5-10 | Reunir provas e decidir a entrada em operação | @Maestro | 5-003 | Matriz de provas, riscos e decisão humana | Itens aplicáveis comprovados ou com justificativa aprovada | Evidência e aceite de Fábio | T09; métricas e validações aplicáveis | Condicionada |
 
-- [x] Criar a próxima ação depois do envio e a fila de oportunidades @Fábio !01/12/2026 <!-- id:f4b2c3d6-0001-4b02-8a02-000000000001 -->
-  > Task T-F4-001 (SPEC-4-001, onda 1, única elegível). O que já existe e está decidido: o envio da proposta e do folder é registrado (quem enviou, para quem, quando, qual versão — Fase 3), a confirmação de recebimento é um ato único e a trilha de auditoria exporta tudo em planilha. O que vai existir no Skip: quando uma proposta é enviada, ela ganha no mesmo momento uma PRÓXIMA AÇÃO — o que acontece agora, quem faz e até quando — e entra numa FILA de oportunidades enviadas que o gestor abre e vê quem está parado; quem passou do prazo combinado (SLA) fica destacado, sem que ninguém precise lembrar.
-  > Por que é útil: hoje o registro diz que a proposta saiu, mas não diz o que vem depois; proposta esfriada só aparece quando alguém lembra de abrir o caderno.
-  > Regra da fase, dita pelo escopo: o follow-up NÃO envia mensagem, não negocia, não desqualifica e não fecha sozinho — ele organiza; o vendedor age no WhatsApp e registra o resultado no sistema.
-  > O que falta saber com você (uma pergunta por vez, no Maestro): quantos dias sem resposta contam como "atrasado" (o SLA padrão) e quem vê a fila — só gestor e admin, ou o time todo. Como a conversa funciona: fase e tarefa ditas antes de perguntar, leitura do que já está respondido, uma pergunta de cada vez, anexos aqui. Não invento prazo, regra nem número.
-  > Teste humano: roteiro passo a passo com os rótulos conferidos na tela — envio registrado → próxima ação criada → fila mostrando a oportunidade → atraso destacado — terminando no seu aceite. Uma etapa por vez.
-  > Depende de: T-F3-006 e T-F3-008 (o envio registrado e a demonstração com caso real já provados na Fase 3). **Concluída 26/11 — `05_entregas/T-F4-001-proxima-acao-fila-oportunidades.md`.**
+## Jornada e instruções para cada tarefa
 
-- [x] Lembrete, adiamento com motivo, encerramento e reabertura @Fábio !03/12/2026 <!-- id:f4b2c3d6-0002-4b02-8a02-000000000002 -->
-  > Task T-F4-002 (SPEC-4-001, onda 2). O que já existe: a próxima ação nasce do envio e a fila mostra quem está parado (T-F4-001). O que vai existir no Skip: o lembrete da próxima ação aparece para o dono dela; adiar exige motivo e fica na trilha (nada some em silêncio); encerrar uma oportunidade de follow-up exige motivo; e o que foi encerrado pode ser reaberto, com o histórico inteiro preservado.
-  > Por que é útil: adiamento sem motivo e encerramento sem rastro são as duas formas de uma proposta sumir sem ninguém decidir nada.
-  > O que falta saber com você: como o lembrete chega (só na tela do sistema ou também por outro canal que vocês já usam) e quem pode adiar e reabrir — o vendedor dono, o gestor ou os dois.
-  > Teste humano: roteiro com adiar (motivo obrigatório) → lembrete visível → encerrar com motivo → reabrir, cada passo com o resultado esperado e a trilha mostrando tudo.
-  > Depende de: T-F4-001 (a próxima ação e a fila precisam existir primeiro). **Concluída 26/11 — `05_entregas/T-F4-002-lembrete-adiar-encerrar-reabrir.md`.**
+- [ ] Mostrar o que falta para fechar uma oportunidade @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625001 -->
+  > **T-F5-01 · SPEC-5-001 · Elegível.** Explique antes de agir: vamos ver uma tela simples, sem fechar pedido nem mexer em informações reais. Primeiro, apresente dois exemplos fictícios: um sem aceite e sem responsável de área; outro com valor divergente. Mostre onde Fábio deve olhar e diga o resultado esperado. Peça para ele conferir um exemplo por vez e aguarde o aceite. Não chame demonstração de conexão real; se a tela já existir, evolua o que existe.
+  > **Como concluir:** Cartão de prontidão em cenário sintético; não é integração. Prova: Dois cenários visíveis sem alterações. Dependência: F4 encerrada; ambiente de demonstração. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Aceite de amostra e cobrança observada @Fábio !07/12/2026 <!-- id:f4b2c3d6-0003-4b02-8a02-000000000003 -->
-  > Task T-F4-003 (SPEC-4-002, onda 3). O que já existe e está decidido: a tabela de amostras aprovadas dentro da proposta (pré-preenchida e editável); a ordem do processo comercial corrigida por você na T-F3-008 — a proposta serve para o cliente ver o VALOR, a amostra vem depois da aprovação dos valores, o aceite vem depois do teste — e lote/validade são alerta, não bloqueio. O que vai existir no Skip: o ACEITE da amostra (a cliente aprovou o teste) registrado com quem aprovou, quando e o que foi aprovado; e o registro da COBRANÇA observada — o escopo fala de R$ 300,00 por amostra, valor a confirmar com você na task, porque número de dinheiro não se inventa nem se copia de escopo velho sem perguntar.
-  > Por que é útil: hoje o teste da amostra e a cobrança dele vivem fora do sistema; quando o cliente paga ou não paga, ninguém tem rastro.
-  > O que falta saber com você: o valor e a regra da cobrança hoje (por amostra ou por pedido? o R$ 300,00 do escopo ainda vale?), quem registra (o vendedor? o gestor?) e em que momento — junto do aceite ou depois.
-  > Pedido de arquivo: quando a Maria Erotides (ou o caso que estiver na fila) aprovar o teste e houver pagamento, o comprovante — print, foto ou PDF — vem pelo clipe aqui no Maestro; papel fotografado serve.
-  > Regra: amostra só avança com aceite e registro financeiro; cobrança duplicada é negada; rollback preserva o aceite e o pagamento já registrados.
-  > Teste humano: roteiro com aceitar a amostra → registrar a cobrança → tentar registrar de novo (negado com motivo) → registrar pendência em vez de pagamento, cada passo conferido na tela.
-  > Depende de: T-F4-001 (a amostra entra pela oportunidade que já está na fila). **Concluída 27/11 — `05_entregas/T-F4-003-aceite-amostra-cobranca.md`.**
+- [ ] Ligar a visão às informações permitidas do sistema @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625002 -->
+  > **T-F5-02 · SPEC-5-001 · Depois da T01.** Explique ao Fábio que agora a tela deixará de usar apenas exemplos. Identifique com ele onde estão os dados no sistema existente e peça aprovação da tarefa. Mostre o que pode ser lido e o que continua sem informação. Em ambiente autorizado, prove que quem não tem permissão não vê valores e que dado ausente não vira aprovado. Peça o teste antes de encerrar. Sem versão vigente ou permissão comprovada, não substituir código nem afirmar integração.
+  > **Como concluir:** Visão consulta fontes existentes com acesso permitido. Prova: Fonte, permissão e ausência de dados conferidas. Dependência: T01 aceita; versão vigente identificada. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Pagamento, pendência e conciliação com o Financeiro @Fábio !09/12/2026 <!-- id:f4b2c3d6-0004-4b02-8a02-000000000004 -->
-  > Task T-F4-004 (SPEC-4-002, onda 4). O que vai existir no Skip: os estados do dinheiro da amostra — cobrança observada, pagamento confirmado, pendência com dono e prazo, crédito e reembolso — e a conciliação com o Financeiro. Dependência condicional dita pelo escopo: enquanto o Financeiro não confirmar método, acesso e responsável, o sistema REGISTRA e o Financeiro confere fora; integração de verdade com sistema do Financeiro é gate do consultor, não se presume.
-  > Por que é útil: divergência de valor hoje é descoberta no fim do mês, quando ninguém lembra do pedido.
-  > O que falta saber com você: quem do Financeiro confirma o pagamento (nome, para a pendência ter dono), como conferem hoje (sistema, planilha ou e-mail) e o que acontece quando o valor bate divergente.
-  > Regra: divergência vira pendência nomeada com dono — nunca ajuste silencioso; sem duplicidade de cobrança nem de confirmação.
-  > Teste humano: roteiro com confirmar pagamento → criar pendência de divergência com dono → crédito/reembolso com motivo, tudo na trilha.
-  > Depende de: T-F4-003 (a cobrança registrada é o que o Financeiro concilia). **Concluída 30/11 (v0.0.242–249) — `05_entregas/T-F4-004-pagamento-pendencia-conciliacao.md`.**
+- [ ] Conferir valores da amostra e recebimentos das áreas @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625003 -->
+  > **T-F5-03 · SPEC-5-001 · Condicionada.** Diga que o valor padrão de R$ 300 por kit já foi decidido para os casos aplicáveis e que a segunda amostra não é cobrada. Pergunte uma coisa por vez: quem no Financeiro ajuda, como aplicam o desconto já decidido e o que fazem em cada exceção. Peça um exemplo fictício no próprio chat; não peça comprovante obrigatório nem reenvio da proposta. Mostre como conferir um valor que bate e outro que diverge. O Financeiro confere no sistema próprio; não criar integração por inferência. Fábio e Financeiro validam.
+  > **Como concluir:** Divergências ficam pendentes e descontos respeitam regra confirmada. Prova: Cenário compatível e divergente com dono. Dependência: T02; definições do Fábio e Financeiro. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Handoff com pacote mínimo para as áreas @Fábio !11/12/2026 <!-- id:f4b2c3d6-0005-4b02-8a02-000000000005 -->
-  > Task T-F4-005 (SPEC-4-003, onda 5). O que vai existir no Skip: o encaminhamento (handoff) do pedido aprovado para as áreas de execução, com PACOTE MÍNIMO — o que cada área precisa receber para começar —, responsável, prazo, estado e ACEITE obrigatório antes de qualquer avanço; cada área só vê o que é dela (permissão por área).
-  > **Ampliação autorizada pelo champion (04/12/2026):** não são as 4 áreas do escopo, são as **10 do documento `Tipos_de_Pedidos.md`** — Vendas, Financeiro, Regulatório, P&D/Laboratório, Área Técnica, PCP, Produção, Envase, Compras/Estoque, Logística. A lista é configurável.
-  > **Segunda consideração dele, no mesmo teste:** cada área recebe a **PROPOSTA** montada do pedido, para saber o que o cliente comprou; **Vendas, Financeiro e o gestor veem valor**, as outras 8 não. A trava é do SERVIDOR: a área sem permissão recebe **erro** ao pedir a versão com valores, e a tentativa vai para a Trilha.
-  > A regra que o escopo dita e eu vou cumprir: os estados de cada área SÓ entram quando os donos confirmarem o fluxo deles. Eu não invento processo de nenhuma área; sem a confirmação, a área fica como pendência nomeada com dono.
-  > Regra: handoff recusado retorna ao responsável com estado e próxima ação; nada avança sem aceite da área que recebe.
-  > Teste humano: roteiro com handoff enviado → aceito por uma área → recusado por outra → retorno ao responsável, com o papel sem permissão barrado (prova negativa). **Aceite declarado em duas rodadas: 04/12 ("Teste e tudo funcionou como você previu") e 05/12 ("Deu certo o teste do documento do regulatorio").** **Concluída 05/12 (v0.0.250–266) — `05_entregas/T-F4-005-handoff-pacote-minimo.md`.**
-  > **Pendências abertas no fechamento (não bloqueiam o uso):** (a) lote e validade da amostra ACE-2026-0037 em branco — dado do champion; a tabela mostra "a definir"; (b) responsável e prazo padrão de cada uma das 10 áreas — sem eles o sistema não encaminha e mostra pendência nomeada; (c) o responsável do encaminhamento HND-2026-0014 está com o texto de teste "Teste do nome da pessoa" e será corrigido quando o dono da área for informado.
+- [ ] Registrar aceite final e fechamento humano @Maestro <!-- id:1914526d-f877-4d3e-b8db-599c1453d4f2 -->
+  > **T-F5-04 · SPEC-5-001 · Condicionada.** Explique o que será registrado e pergunte, uma por vez, como chega o aceite final, quem registra e quem pode encerrar. Depois apresente o fluxo antes de construir e espere o ok. No teste, peça que Fábio tente fechar primeiro sem aceite e veja a pendência; depois use um caso fictício com informações confirmadas e confira a decisão. Repetir não pode duplicar; preservar histórico. Não avançar se pagamento, aceite ou recebimento aplicável estiver sem prova.
+  > **Como concluir:** Registro vincula aceite, valores e áreas pertinentes sem duplicar. Prova: Sem aceite não fecha; com provas decisão auditada. Dependência: T03; regras e alçadas confirmadas. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Atraso, timeout, escalonamento e reabertura de handoff @Fábio !15/12/2026 <!-- id:f4b2c3d6-0006-4b02-8a02-000000000006 -->
-  > Task T-F4-006 (SPEC-4-003, onda 6). O que vai existir no Skip: atraso de handoff gera alerta e ESCALONAMENTO — para quem e depois de quanto tempo, você decide na task; handoff sem resposta (timeout) tem tratamento explícito em vez de ficar parado; reabertura de handoff com trilha; e o papel sem permissão não altera preço, conteúdo, aceite ou status de outra área (prova negativa na tela).
-  > Por que é útil: hoje um encaminhamento que ninguém respondeu só é percebido quando o cliente liga reclamando.
-  > O que falta saber com você: para quem escala (o gestor comercial? você?) e depois de quantos dias sem resposta; e se cada área tem um prazo diferente.
-  > Teste humano: roteiro com handoff atrasado → alerta e escalonamento → timeout → reabertura, e a tentativa de uma área alterar status de outra barrada com motivo.
-  > **Respostas do champion (05/12/2026):** escala para **gestor + dono da área** · escalonamento **1 dia** depois do prazo · expiração **3 dias** depois do prazo · prazo **único de 5 dias** nas 10 áreas · reabre **gestor/admin e o dono da área**. Todos parametrizados em `config_handoff`, com motivo e Trilha na troca.
-  > **Concluída 05/12/2026 (v0.0.267–274) — `05_entregas/T-F4-006-handoff-atraso-timeout-reabertura.md`.** Aceite do champion: **"Funcionou"**, depois do roteiro em tela com o atraso, a escalada e o histórico. TDD **44/44**; migrations **0061–0064** conferidas no schema; tela **Encaminhamentos** no menu com contador.
-  > Depende de: T-F4-005 (o handoff e o aceite por área precisam existir).
+- [ ] Mostrar indicadores com fonte e cobertura @Maestro <!-- id:d9d906a3-6522-4d18-9745-0e55a8c38b18 -->
+  > **T-F5-05 · SPEC-5-001 · Condicionada.** Explique os indicadores previstos: tempo de proposta, acurácia, retrabalho, SLA, conversão, perdas e exceções. Primeiro consulte as métricas e decisões já existentes, sem pedir de novo. Mostre uma conta reproduzível e uma indicação de não calculável quando faltar dado; peça a Fábio conferir um resultado de cada vez. Peça somente parâmetros ainda ausentes; não invente meta nem trate ausência como zero.
+  > **Como concluir:** Indicadores calculáveis com fonte e lacunas visíveis. Prova: Reconciliação de um cálculo e de uma lacuna. Dependência: Fontes e fórmulas identificadas. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Corrigir a idempotência de envio (pendência P3 da Fase 3) @Fábio !16/12/2026 <!-- id:f4b2c3d6-0007-4b02-8a02-000000000007 -->
-  > Task T-F4-007 (SPEC-4-004, onda 7). O que já existe e está decidido: na T-F3-008 o envio duplicado para a mesma pessoa foi marcado com a ação `marcar_duplicado` (marca sem apagar — ENV-2026-0011 marcado, ENV-2026-0012 é o válido), e ficou registrada a pendência P3: a regra de idempotência compara o destinatário como TEXTO LIVRE, então "Maria Erotides" e "Maria — Gerente de Compras" passam como duas pessoas diferentes. A regra em si NÃO foi corrigida na Fase 3.
-  > O que vai existir no Skip: chave ESTÁVEL de destinatário. As duas saídas que a Fase 3 deixou em avaliação: (A) vincular o envio ao contato do pedido (a pessoa já cadastrada), ou (B) comparar por telefone/e-mail. Você escolhe com o Maestro na task; qualquer API, custo ou credencial nova é gate do consultor antes de qualquer construção.
-  > Por que é útil: idempotência por texto digitado à mão não é idempotência — é a mesma pendência voltando com outro nome.
-  > Teste humano: roteiro com o mesmo envio para a mesma pessoa escrita de dois jeitos → UM registro só, com a negativa visível na segunda tentativa.
-  > **Escolha do champion (05/12/2026):** *"Escolho A — vincular ao contato do pedido, com telefone/e-mail como rede"*.
-  > **Concluída 06/12/2026 (v0.0.275–278) — `05_entregas/T-F4-007-idempotencia-envio.md`.** Aceite: **"Pode concluir a T-F4-007"**. A chave do destinatário é calculada no servidor a partir do **contato do pedido**, com nome, telefone ou e-mail como reconhecimento; quem não é o contato entra como **outro destinatário declarado**, com chave própria. O índice único deixou de ser por texto. TDD **24/24**, com o defeito provado antes (RED 3/3) e o caso real da Maria provado depois (nova tentativa de envio da 2026-0077 negada apontando o ENV-2026-0012); migrations **0065–0066** conferidas no schema; QA verde em v0.0.275–278.
-  > Depende de: T-F3-008 (a pendência P3 registrada) — pode rodar em paralelo com as tasks de handoff.
+- [ ] Avaliar qualidade comercial e regulatória @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625006 -->
+  > **T-F5-06 · SPEC-5-002 · Condicionada.** Explique que a verificação ajuda a apontar conteúdo, preço ou aprovação pendente, mas não aprova nem envia. Confirme com Fábio e Regulatório qual informação deve ser avaliada e quem decide. Mostre exemplo fictício sem fonte, outro válido e como aparece falha de leitura. Sem dados ou acesso, mantenha como candidato, sem ativar automação. A falta do guardião não bloqueia regressões independentes.
+  > **Como concluir:** Apontar pendências sem ação autônoma. Prova: Teste de falta de fonte e falha de acesso. Dependência: Fontes, métrica e responsáveis definidos. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [x] Demonstrar o ciclo completo pós-envio com caso real e fechar a Fase 4 @Fábio !18/12/2026 <!-- id:f4b2c3d6-0008-4b02-8a02-000000000008 -->
-  > Task T-F4-008 (SPEC-4-004, onda 8). O que vai existir: a demonstração do começo ao fim do que a Fase 4 construiu, num caso real escolhido por você — o envio registrado vira próxima ação, o lembrete aparece, a amostra é aceita, a cobrança observada é registrada, o handoff vai para as áreas e volta, o atraso escala, e a trilha do ciclo inteiro sai em planilha com as pendências nomeadas com dono.
-  > Regra do ensaio, igual à da Fase 3: nada é disparado para cliente real sem a sua confirmação na hora; sem ok, o ensaio para antes de qualquer envio. Pode continuar o caso Maria Erotides ou outro que você escolher.
-  > O que falta saber com você: qual caso real serve de demonstração e quem do time acompanha.
-  > Teste humano: roteiro completo passo a passo, com rótulos conferidos na tela e resultado esperado em cada etapa, terminando no seu aceite — a última task sua antes da revisão do consultor.
-  > **Caso escolhido (06/12/2026):** *"Escolho o caso de demonstração — criar o ciclo num pedido novo, sem mexer no da Maria"*.
-  > **Concluída 06/12/2026 (v0.0.279) — `05_entregas/T-F4-008-demonstracao-ciclo.md`.** Ciclo percorrido num pedido próprio (`CICLO-F4-008-1796565740`), sem tocar no da Maria: proposta **2026-0092 v1** → envio **ENV-2026-0035** (Helena Demonstração) → próxima ação **FU-2026-0021** com prazo em **09/12** → amostra **ACE-2026-0131** aprovada → cobrança **COB-2026-0087** observada e confirmada (PIX, R$ 300, envio liberado) → encaminhamento **HND-2026-0032** ao Regulatório / Qualidade **aceito** → trilha de **9 eventos** em CSV. Demonstração **26/26**; nada disparado ao cliente. **Dois defeitos reais corrigidos em `/exportar-trilha`:** ignorava o parâmetro de pedido (**81** eventos em vez dos **44** da Maria) e tinha período fixo de 30 dias (export sem parâmetro devolvia **0**). Teste humano: os quatro passos confirmados por ele ("Tudo conforme você descreveu"). Aceite: **"Pode concluir a T-F4-008"**.
-  > Depende de: T-F4-001 a T-F4-007 (o ciclo só se demonstra inteiro com tudo no lugar).
+- [ ] Revalidar entrada, catálogo e cálculo @Maestro <!-- id:fc2c5ecf-6e6a-4601-97c0-e4fa9aef07c7 -->
+  > **T-F5-07 · SPEC-5-003 · Elegível após T01.** Explique que vamos conferir o que já foi entregue sem refazer tudo. Abra um pedido fictício, mostre como testar campos faltantes e duplicidade, depois verifique o cálculo por produto e uma conversão ausente. Fábio testa um passo por vez com Comercial e área técnica quando necessário. Registre o que passou ou falhou; não conserte silenciosamente nem use pedido real sem autorização.
+  > **Como concluir:** Regressão de F1 e F2 com cenários positivos e negativos. Prova: Checklist por requisito e evidência. Dependência: T01; ambiente de teste adequado. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
-- [ ] Revisar as evidências e decidir o fechamento da Fase 4 @"Ramon Pádua" !22/12/2026 #aculturamento <!-- id:f4b2c3d6-0009-4b02-8a02-000000000009 -->
-  > Revisão do consultor. Só o consultor fecha esta tarefa: conferir as evidências e os aceites das 8 tarefas da fase, confirmar as decisões herdadas do fechamento da Fase 3 (ordem do processo comercial, envio manual registrado, confirmação como ato único) e decidir se a Fase 4 está fechada, com o registro do que passa para a Fase 5. Nenhuma tarefa é dada como concluída por aceite de tela sem prova: cada uma precisa do registro do teste humano correspondente. Esta tarefa não abre conversa com o cliente nem com o Fábio: é decisão do consultor, uma só, que autoriza ou não o fechamento e registra o motivo por escrito. O cliente não vê esta tarefa. Depende de: todas as anteriores desta fase.
+- [ ] Revalidar proposta e encaminhamentos @Maestro <!-- id:851611ce-ac7e-4f49-86aa-0b66f80aadfd -->
+  > **T-F5-08 · SPEC-5-003 · Elegível após T01.** Explique que o teste anterior foi demonstração e não incluiu tudo num único percurso. Com exemplos fictícios, apresente proposta e folder, registro do envio, fila, amostra e encaminhamento; teste atraso, recusa, reabertura e acesso por área. Mostre onde clicar conforme a tela real, um passo por vez. Envolva os responsáveis quando disponíveis; se não houver condição, marque pendente, nunca aprovado. Não enviar mensagem ou registrar pagamento real.
+  > **Como concluir:** Prova F3/F4, permissões e recuperação. Prova: Teste de atraso, reabertura, recusa e valores. Dependência: T01; ambiente de teste adequado. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
+
+- [ ] Demonstrar o percurso das cinco fases @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625009 -->
+  > **T-F5-09 · SPEC-5-003 · Condicionada.** Peça ao Fábio que escolha um cenário autorizado e quem deve acompanhar; não presuma caso real. Explique a sequência da entrada até o fechamento e apresente um passo de cada vez. Mostre o que deve acontecer, anote a confirmação ou falha e registre explicitamente tudo que não foi testado. Não enviar para cliente real nem movimentar dinheiro em teste.
+  > **Como concluir:** Fluxo completo com faltas e decisões identificadas. Prova: Evidência por etapa e negativa de fechamento indevido. Dependência: T02–T04 e regressões aplicáveis. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
+
+- [ ] Reunir provas e decidir a entrada em operação @Maestro <!-- id:0ab1b790-ab86-4517-88d9-c8400bbb25c9 -->
+  > **T-F5-10 · SPEC-5-003 · Condicionada.** Mostre ao Fábio um resumo do que foi validado, das pendências com dono, do plano de retorno e de quem decide a entrada em operação. O Maestro prepara as informações; Fábio e responsáveis competentes decidem. Se faltar prova ou houver falha crítica, registre e não declare operação ou projeto encerrados. Não criar fase 6.
+  > **Como concluir:** Matriz de provas, riscos e decisão humana. Prova: Itens aplicáveis comprovados ou com justificativa aprovada. Dependência: T09; métricas e validações aplicáveis. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
+
+## Pendências do Fábio — passo a passo no momento certo
+
+Antes de pedir, conferir respostas e documentos já recebidos. Cada item pode ser resolvido quando a tarefa precisar; não bloquear atividades independentes. O Maestro explica e faz uma pergunta por vez.
+
+1. **Responsáveis das áreas.** O Maestro mostra a lista das dez áreas que você já forneceu. Informe, no chat, o nome de quem recebe em cada área; se alguma ainda não tiver dono, diga “a definir”. Para o encaminhamento com nome de teste, informe o nome correto quando souber. Resultado: cada área tem responsável ou pendência visível; sem dono não é possível encaminhar para aquela área. Prazo de cinco dias já está decidido.
+2. **Conteúdo do folder.** O Maestro consulta primeiro o material já entregue e lista somente os blocos ainda sem fonte: capa, linhas, produtos em destaque, alegações e contato. Cole o texto no chat ou envie o arquivo pelo clipe, identificando o bloco e a fonte. Marketing e Regulatório conferem o que for da responsabilidade deles. Enquanto faltar informação, o folder permanece pendente de aprovação.
+3. **Complementos da proposta.** Após o Maestro conferir se já recebeu, envie no chat ou pelo clipe apenas o que faltar sobre entendimento do projeto, matérias-primas e procedimentos, com as respectivas fontes. O PDF de proposta 2026-0212 já foi entregue e não deve ser pedido outra vez.
+4. **Lote e validade.** Quando a amostra existir e os dados estiverem disponíveis, identifique-a e informe lote e validade no chat, ou envie a foto/documento pelo clipe. Se não existirem ainda, responda “ainda não disponível”; não inventar nem bloquear a proposta prematuramente.
+5. **Aceite final e Financeiro.** Na tarefa correspondente, explique como o cliente confirma a proposta e quem pode registrar e concluir. Com o Financeiro, explique como o desconto de amostra já decidido é aplicado e como lidam com divergência; um exemplo fictício basta inicialmente. O Maestro faz uma pergunta por vez e mostra o fluxo para você aprovar.
+6. **Indicadores.** O Maestro primeiro verifica as definições existentes; depois mostra somente o que faltar para calcular. Você confirma fonte e período com as áreas responsáveis, sem criar metas por suposição.
+7. **Testes.** O Maestro mostra a tela e um passo por vez, dizendo o resultado esperado. Faça o passo, diga o que apareceu e, se estiver correto, autorize concluir aquela tarefa; se algo não estiver correto, mande um print no próprio chat. Nenhum envio ou pagamento real é feito por suposição.
+
+## Limites
+
+Nada de envio automático, negociação autônoma, integração financeira, mudança em cotação congelada, limpeza de histórico ou conexão nova por inferência. Testes anteriores são relatos de seus registros, não prova nova. A F4 foi aprovada com ressalvas: o percurso sintético não cobriu no mesmo ciclo atraso/reabertura nem todos os donos das áreas; comprovar na T-F5-08 e registrar o que continuar pendente.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": "adapta-cliente-handoff/v1",
-  "phase": 4,
+  "phase": 5,
   "versions": {
     "package": "0.1.0",
     "adapta": "0.7.0",
     "adaptaCliente": "0.2.0"
   },
-  "generatedAt": "2026-11-25T21:00:00.000Z",
+  "generatedAt": "2026-12-07T15:13:04.720604+00:00",
   "files": [
     {
       "path": "04_fase-atual/README.md",
@@ -15,32 +15,27 @@
     },
     {
       "path": "04_fase-atual/fase.md",
-      "sha256": "3c15cff4c71befb141a0bef6d27ce346871689f7889d1b68ba55cebd6bcbca17",
+      "sha256": "375a0634a19a58be804e3a4f99767934e4b635b6df416773e27b1a47678746c8",
       "classification": "fase-atual"
     },
     {
       "path": "04_fase-atual/specs/00-INDICE.md",
-      "sha256": "2d3bbda15bc5cbc834cd2fac5771207f034294468c81318069abffc6b102b2c6",
+      "sha256": "5105f0302547857aeb733aaf02a2a54e2c05d17906740c3055cde70269b9de40",
       "classification": "template-publico"
     },
     {
-      "path": "04_fase-atual/specs/spec-4-001-followup-proxima-acao.md",
-      "sha256": "dd11e572b79fd374e6eaa528ed5af47ec95e8bad85a4fe24de59a4872bf292f5",
+      "path": "04_fase-atual/specs/spec-5-001-fechamento-governanca.md",
+      "sha256": "7f43363ab225176ef77589cbfa2f3538f930396dfb091a860a6d57ad0e763ee3",
       "classification": "spec-fase-atual"
     },
     {
-      "path": "04_fase-atual/specs/spec-4-002-amostra-cobranca-conciliacao.md",
-      "sha256": "22cf184f5229a1d02ee210d78c8df0fd98c16805acb119fab3815b584b5514ce",
+      "path": "04_fase-atual/specs/spec-5-002-guardiao-qualidade.md",
+      "sha256": "d283251c3408ed4ed9b311a0c11a56e6fd5ac03653d6aa835f16f138173160b6",
       "classification": "spec-fase-atual"
     },
     {
-      "path": "04_fase-atual/specs/spec-4-003-handoff-pacote-minimo.md",
-      "sha256": "df437c6ef261161265a643117250249a7677dc7284e2c892b7af3b0fab07aaf8",
-      "classification": "spec-fase-atual"
-    },
-    {
-      "path": "04_fase-atual/specs/spec-4-004-idempotencia-demonstracao.md",
-      "sha256": "e44949c50003bf5a9224f2120f4e61e8898e696d8c6ea34c612f388647899a35",
+      "path": "04_fase-atual/specs/spec-5-003-validacao-transversal.md",
+      "sha256": "3c803f23bb6ebab9bc3e0eaab8e5662cec1056c27ea7b18f3d617e40d155e6c2",
       "classification": "spec-fase-atual"
     }
   ]

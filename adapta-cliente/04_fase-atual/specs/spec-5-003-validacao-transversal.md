@@ -1,0 +1,36 @@
+# SPEC-5-003 — Validação transversal das fases 1–5
+
+**Estado:** liberada para validação em F5; sem acesso ou teste atual executado por esta revisão. **Executor:** @Maestro; Fábio executa/valida roteiro e envolve as áreas. **Origem:** escopo definitivo F5, matriz transversal e entregas em `05_entregas/` e `05_entregas/fase-4/check-fase-4.md`. Cada linha deve virar registro individual de resultado e evidência, não mero checkbox geral. Resultado possível: PASS com evidência e aceite; FALHA com responsável e próxima ação; NÃO TESTADO; NÃO APLICÁVEL com justificativa e aprovação. Um relatório antigo é referência, não comprovação da regressão atual.
+
+## Segurança e preparação
+
+Usar cenário sintético em ambiente autorizado. Caso real só se escolhido e autorizado pelo Fábio, com as permissões próprias; sem autorização não ler nem alterar banco do cliente. Não disparar mensagens ou executar pagamento/ação externa. Verificar permissões sem provocar vazamento. Nenhuma falha é corrigida silenciosamente: parar, registrar cenário e evidência, abrir correção pelo processo apropriado e repetir o teste; sem prova ou justificativa aprovada não há fechamento global.
+
+## Matriz de roteiro e rastreabilidade
+
+| Etapa | Pré-condição e procedimento | Resultado esperado / negativo | Evidência e aceite / ação se falhar |
+|---|---|---|---|
+| F1 entrada e pipe | Cenário fictício; gerar pedido completo, ver tags, prioridade, equipe, próxima ação e eventos. | Um pedido rastreável; tentativa duplicada não gera duplicidade; dado ausente vira pendência e não desqualificação automática. | Registro dos passos/ID sintético e resultado; gestor confere. Falha: suspender fluxo e registrar. |
+| F1 acesso e recuperação | Autorização e perfis de ensaio; usuário não autorizado tenta ler/alterar; simular falha de gravação/rede apenas em ambiente seguro. | Negativa no servidor; rascunho/histórico preservado; não gerar sucesso ou duplicata. | Registro sem dado pessoal, resposta e trilha; gestor/administrador valida. Falha de privacidade suspende go-live. |
+| F2 catálogo e cálculo | Dados fictícios com SKU, unidade, fonte e preço aprovados; calcular composição e lote por item. | Unidade, fórmula, mínimo e resultado rastreáveis por item. | Comparação de entrada/saída, Comercial e técnico/produtos conferem; Financeiro quando aplicável. |
+| F2 erros/versão | No ensaio, omitir densidade ou conversão, simular fonte divergente e preço sem duas aprovações; provar rollback seguro onde previsto. | Não calculável/revisão; preço não autorizado indisponível; versão aprovada e trilha preservadas. | Evidência da negativa/recuperação e aprovadores; falha impede avançar para material. |
+| F3 proposta e folder | Conteúdo fictício com fonte, vigência e aprovação; gerar proposta e folder, revisar e versionar; conferir envio como registro humano. | Documento com versão, conteúdo aplicável e valor conferível; envio só registrado. Folder com conteúdo ausente permanece pendente, não inventado. | Roteiro, versão, registro sanitizado e aceite vendedor/Marketing/Regulatório. |
+| F3 falhas e autorização | Simular conteúdo sem fonte/vencido, campo faltante, alteração de preço; tentar envio de rascunho ou repetição do mesmo documento e versão para o mesmo contato; outro destinatário declarado é permitido pela regra da T-F4-007. | Sem liberação indevida; aprovações necessárias reabrem; duplicidade é negada, histórico preservado; falha de envio permanece pendente. | Prova negativa e recuperação; Fábio e responsáveis confirmam; não enviar mensagem. |
+| F4 acompanhamento/amostra | No ensaio, registrar envio e consultar próxima ação; registrar aceite, cobrança e pagamento fictício/pendência e sua conciliação declarada. | Próxima ação/fila visível; dinheiro não duplicado; divergência com dono, sem ajuste silencioso. | Fonte e estado antes/depois no cenário; gestor e Financeiro conferem. |
+| F4 áreas e falhas | Criar encaminhamento sintético com área e responsáveis de teste; aceitar/recusar; reproduzir atraso, expiração e reabertura de modo seguro; testar acesso entre áreas. | Recusa retorna com motivo, atraso e expiração conforme parâmetros decididos, histórico preservado; papel de outra área é negado. Nada sugere job automático: expiração registrada na F4 ocorre em leitura/ação. | Registro e aceite gestor + responsáveis da área. A demo T-F4-008 não cobriu atraso/reabertura; comprovar nesta validação ou registrar pendência. |
+| F5 fechamento e governança | Só após SPEC-5-001 aprovada, regras/alçadas de aceite final e desconto definidas; cenário sintético completo. | Fechamento humano rastreia aprovação, valores e recebimentos pertinentes; ausência ou divergência não vira sucesso; repetição não cria fechamento duplo. | Prova positiva/negativa, histórico e aceite Fábio/Financeiro/áreas. Se regras não decididas, NÃO TESTADO com bloqueio. |
+| F5 métricas e loop | Fonte, eventos, período, população e fórmula aprovados; cenário verificável; caso contrário somente teste “não calculável”. Loop só depois de setup aprovado. | Valor reproduzível com cobertura; ausência de dados não é zero; loop aponta pendência sem agir nem enviar, fonte inacessível não vira sucesso. | Reproduzir cálculo a partir da fonte e registrar veredito de gestor/Regulatório; falha ou ausência mantém pendência. |
+| Global segurança e recuperação | Exercitar falha de integridade, acesso a valores e rollback autorizado em dados de ensaio. | Negativa no servidor, proteção de valores, preservação da última versão aprovada e trilha sem exclusão ou ajuste oculto. | Evidência técnica + aceite humano pertinente; falha crítica suspende go-live. |
+
+## Caminho de ponta a ponta e encerramento
+
+Após as etapas individuais, demonstrar um caso autorizado com interface → pipe → qualificação → cálculo → proposta/folder → registro de envio → follow-up → amostra → handoff → fechamento. Fábio escolhe caso e acompanhantes; não se exige caso real por inferência nem se afirma que um teste sintético demonstra operação comercial real. Registrar parte não disponível e motivo, inclusive conteúdo dos folders ou confirmação das áreas; não declarar “fluxo integral aprovado” se não foi percorrido. Para encerrar: matriz, riscos residuais, métricas com cobertura, aprovação humana e decisão explícita de go-live com contingência e rollback. Exceções não são apagadas nem automaticamente aceitas por serem antigas.
+
+## TDD
+
+RED: incluir cenário com aceite ausente, preço não aprovado e papel sem acesso; negativa ou pendência deve ser observável. GREEN: executar percurso permitido com dados autorizados e decisões confirmadas; registrar cada resultado. REGRESSÃO: repetir depois de cada correção e verificar F1–F5, permissões e rollback; falha gera registro e retorno para correção. Não executar etapa de fechamento se item aplicável permanece sem prova ou justificativa formal.
+
+**Tasks:** T-F5-07 F1–F2; T-F5-08 F3–F4; T-F5-09 F5 + fluxo transversal; T-F5-10 decisão de entrada em operação. O escopo e dependências definitivos das tarefas estão em `04_fase-atual/fase.md`.
+## Tasks vinculadas
+
+T-F5-07 a T-F5-10. Título, teste, pré-condição e tutorial em `../fase.md`. O vínculo às fontes e a permissão possuem tarefa própria; regressões F1–F4 não dependem do guardião candidato.

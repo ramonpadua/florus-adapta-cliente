@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "adapta-phase-closure/v1",
+  "phase": 4,
+  "closedAt": "2026-12-07T15:00:00Z",
+  "activeDigest": "723f3642a69eb7312d84e19823232bb1e96875e8cefa2c189f5b605605837479",
+  "digestScope": "fase.md e specs listados; ordenados por relative",
+  "files": [
+    {
+      "relative": "fase.md",
+      "sha256": "a2b6b9f8d7198f20a1a5ab30ecba3f779827b9a69a6a7bd31fb59020473ed748"
+    },
+    {
+      "relative": "specs/00-INDICE.md",
+      "sha256": "2d3bbda15bc5cbc834cd2fac5771207f034294468c81318069abffc6b102b2c6"
+    },
+    {
+      "relative": "specs/spec-4-001-followup-proxima-acao.md",
+      "sha256": "dd11e572b79fd374e6eaa528ed5af47ec95e8bad85a4fe24de59a4872bf292f5"
+    },
+    {
+      "relative": "specs/spec-4-002-amostra-cobranca-conciliacao.md",
+      "sha256": "22cf184f5229a1d02ee210d78c8df0fd98c16805acb119fab3815b584b5514ce"
+    },
+    {
+      "relative": "specs/spec-4-003-handoff-pacote-minimo.md",
+      "sha256": "df437c6ef261161265a643117250249a7677dc7284e2c892b7af3b0fab07aaf8"
+    },
+    {
+      "relative": "specs/spec-4-004-idempotencia-demonstracao.md",
+      "sha256": "e44949c50003bf5a9224f2120f4e61e8898e696d8c6ea34c612f388647899a35"
+    }
+  ],
+  "checkSha256": "fcf748d58c139b5f1df7f4e9523c7a7748fc9763ad7e311e05786b6eb722edaa",
+  "manifestDrift": [
+    "fase.md alterado pelo progresso após manifesto F4 de 25/11; estado arquivado após registro da revisão do consultor"
+  ]
+}

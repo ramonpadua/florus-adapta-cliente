@@ -2,7 +2,7 @@
 
 **Task:** T-F4-006 (SPEC-4-003, onda 6) · **Fase 4**
 **Champion:** Fábio · **Implementada em:** 05/12/2026 · **Versões:** v0.0.267–274
-**Estado:** implementada, **aguardando teste humano** (não concluída)
+**Estado documental:** concluída em 05/12/2026; `fase.md` e `changelog.md` registram aceite “Funcionou” após roteiro de atraso, escalada e histórico. Este relatório foi escrito antes do aceite; não prova que Fábio testou todas as transições.
 
 ---
 
