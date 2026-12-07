@@ -2,8 +2,8 @@
 
 **SPEC:** 5-001 (cartão de prontidão de fechamento) · **Task:** T-F5-01 · **Fase:** 5
 **Implementação autorizada:** 07/12/2026 13:55 — *"Autorizo implementar a T-F5-01 com os dois exemplos fictícios — pode seguir"*
-**Versão:** 0.0.280 → **0.0.281** · **build:** `51c8ef6` · **QA do Skip:** verde
-**Estado:** implementação pronta, **teste humano pendente**
+**Versão:** 0.0.280 → **0.0.282** · **build:** `9c8266e` · **QA do Skip:** verde
+**Estado:** **CONCLUÍDA em 07/12/2026** — aceite do champion: *"Fiz os 4 passos e deu certo. Pode concluir a T-F5-01"*
 
 ## O que a tela é
 
@@ -54,25 +54,55 @@ como pendência com dono, **sem dizer que está conciliada**.
 | 16 | Trocar A→B→A devolve a tela idêntica (nada alterado) | PASS |
 | 17 | Zero requisição de gravação (só o canal de tempo real) | PASS |
 
-Prova visual: `artifacts/tf5001-1-menu-e-cenario-a.png`, `tf5001-2-cenario-b.png`,
-`tf5001-3-voltou-para-a.png` e os recortes `p1-menu`, `p2a-aceite`, `p2b-areas`, `p3-pendencias`,
-`p3b-prontidao`, `p4-dinheiro`, `p4b-prontidao`.
+Prova visual (tela inteira, com o ponto de cada passo marcado em vermelho):
+`artifacts/tp1-menu.png`, `tp2-aceite-e-areas.png`, `tp3-pendencias-e-prontidao.png`,
+`tp4-divergencia.png`, além de `tf5001-1-menu-e-cenario-a.png`, `tf5001-2-cenario-b.png` e
+`tf5001-3-voltou-para-a.png`.
 
-## Defeito meu, corrigido antes de entregar
+## O que o teste humano provou
 
-A primeira versão dizia **"2 de 4 grupos comprovados"**. A SPEC lista **cinco** grupos e a tela
-mostra quatro blocos mais o bloco de pendências — a contagem excluía um deles sem dizer. Corrigido
-para falar dos cinco na v0.0.281.
+Roteiro em **4 passos de leitura, sem digitação**, com uma imagem de tela inteira por passo:
+botão no menu → blocos do aceite e das áreas no cenário A → pendências e prontidão → dinheiro
+divergente no cenário B. O champion respondeu: *"Fiz os 4 passos e deu certo. Pode concluir a
+T-F5-01"* (07/12/2026).
+
+O **primeiro** roteiro falhou (*"Não entendi o que eu tenho que fazer"*), e a causa era minha: o
+botão que eu mandei clicar estava fora da tela dele. Ver o defeito 2 abaixo.
+
+## Dois defeitos meus, corrigidos
+
+**1. Contagem errada (antes da entrega).** A primeira versão dizia **"2 de 4 grupos comprovados"**.
+A SPEC lista **cinco** grupos e a tela mostra quatro blocos mais o bloco de pendências — a contagem
+excluía um deles sem dizer. Corrigido na v0.0.281.
+
+**2. O menu escondia botões — defeito que o teste dele expôs.** Com o nono item, o cabeçalho passou
+a estourar a largura da janela: em 1280 px (a tela de MacBook dele) o **Relatório de Baseline** e o
+**Sair** ficavam fora da tela; em 1024, o próprio botão novo. A prova automática seguia **17/17**
+porque clica pelo papel do elemento (funciona mesmo fora da tela) e usa viewport de 1440 — o teste
+passava enquanto a tela dele estava quebrada. Corrigido na v0.0.282: o cabeçalho quebra em duas
+linhas.
+
+| Largura | Estouro do cabeçalho antes | Depois |
+|---|---|---|
+| 1440 | 328 px | **0 px** |
+| 1280 | 488 px | **0 px** |
+| 1024 | 744 px (botão fora da tela) | **0 px** |
+
+Medido com `scripts/tf5001-mede-menu.py`.
 
 ## Limites declarados
 
 - **Protótipo não é integração.** Nada aqui lê dado do sistema; a ligação é a **T-F5-02**, com a
   versão vigente identificada e a permissão provada no servidor.
 - **Visualização não prova RLS.** A prova negativa de papel sem permissão fica registrada como
-  pendente até a T-F5-02, e não como aprovada.
+  pendente até a T-F5-02, e **não** como aprovada.
 - O cartão **não** decide aprovação, não fecha, não envia e não corrige valor.
+
+## Evidência de aceite
+
+*"Fiz os 4 passos e deu certo. Pode concluir a T-F5-01"* — 07/12/2026.
 
 ## Próximo passo
 
-Teste do champion pelos 4 passos de leitura (sem digitar). Com o aceite dele, concluir a T-F5-01;
-sem o aceite, a task continua aberta e a próxima ação é correção.
+**T-F5-02 — Ligar a visão às informações permitidas do sistema**, que depende deste aceite e da
+versão vigente identificada (0.0.282, build `9c8266e`). Não inicia sem nova autorização do Fábio.
