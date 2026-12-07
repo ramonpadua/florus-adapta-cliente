@@ -10,8 +10,8 @@
 
 | ID | Task | Dono | SPEC | Critério | Recorte da prova | Evidência esperada | Pré-condições | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-F5-01 | Mostrar o que falta para fechar uma oportunidade | @Maestro | 5-001 | Cartão de prontidão em cenário sintético; não é integração | Dois cenários visíveis sem alterações | Evidência e aceite de Fábio | F4 encerrada; ambiente de demonstração | Elegível |
-| T-F5-02 | Ligar a visão às informações permitidas do sistema | @Maestro | 5-001 | Visão consulta fontes existentes com acesso permitido | Fonte, permissão e ausência de dados conferidas | Evidência e aceite de Fábio | T01 aceita; versão vigente identificada | Depois da T01 |
+| T-F5-01 | Mostrar o que falta para fechar uma oportunidade | @Maestro | 5-001 | Cartão de prontidão em cenário sintético; não é integração | Dois cenários visíveis sem alterações | Evidência e aceite de Fábio | F4 encerrada; ambiente de demonstração | **Concluída 07/12** |
+| T-F5-02 | Ligar a visão às informações permitidas do sistema | @Maestro | 5-001 | Visão consulta fontes existentes com acesso permitido | Fonte, permissão e ausência de dados conferidas | Evidência e aceite de Fábio | T01 aceita; versão vigente identificada | Próxima, após autorização |
 | T-F5-03 | Conferir valores da amostra e recebimentos das áreas | @Maestro | 5-001 | Divergências ficam pendentes e descontos respeitam regra confirmada | Cenário compatível e divergente com dono | Evidência e aceite de Fábio | T02; definições do Fábio e Financeiro | Condicionada |
 | T-F5-04 | Registrar aceite final e fechamento humano | @Maestro | 5-001 | Registro vincula aceite, valores e áreas pertinentes sem duplicar | Sem aceite não fecha; com provas decisão auditada | Evidência e aceite de Fábio | T03; regras e alçadas confirmadas | Condicionada |
 | T-F5-05 | Mostrar indicadores com fonte e cobertura | @Maestro | 5-001 | Indicadores calculáveis com fonte e lacunas visíveis | Reconciliação de um cálculo e de uma lacuna | Evidência e aceite de Fábio | Fontes e fórmulas identificadas | Condicionada |
@@ -23,9 +23,10 @@
 
 ## Jornada e instruções para cada tarefa
 
-- [ ] Mostrar o que falta para fechar uma oportunidade @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625001 -->
+- [x] Mostrar o que falta para fechar uma oportunidade @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625001 -->
   > **T-F5-01 · SPEC-5-001 · Elegível.** Explique antes de agir: vamos ver uma tela simples, sem fechar pedido nem mexer em informações reais. Primeiro, apresente dois exemplos fictícios: um sem aceite e sem responsável de área; outro com valor divergente. Mostre onde Fábio deve olhar e diga o resultado esperado. Peça para ele conferir um exemplo por vez e aguarde o aceite. Não chame demonstração de conexão real; se a tela já existir, evolua o que existe.
   > **Como concluir:** Cartão de prontidão em cenário sintético; não é integração. Prova: Dois cenários visíveis sem alterações. Dependência: F4 encerrada; ambiente de demonstração. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
+  > **Concluída 07/12/2026 (v0.0.280–282) — `05_entregas/T-F5-01-cartao-prontidao.md`.** Tela **Prontidão para fechar** no menu, **só leitura**: o componente não importa o cliente do banco e a prova em tela registrou **zero gravação**. Cenário A com aceite não confirmado e Regulatório sem responsável (2 pendências, prontidão "a confirmar"); cenário B com R$ 300 cobrados e R$ 250 recebidos ("não conciliado", pendência com dono Financeiro). Revalidação do zero em 07/12: **17/17**. **Achado do champion no teste:** o menu do topo, com um item a mais, passava a esconder os últimos botões em 1280 px — corrigido na v0.0.282 com o cabeçalho em duas linhas e medido em 1440/1280/1024 (estouro **0 px**). Aceite: **"Fiz os 4 passos e deu certo. Pode concluir a T-F5-01"**. A ligação com os dados reais e a prova negativa de permissão seguem na T-F5-02.
 
 - [ ] Ligar a visão às informações permitidas do sistema @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625002 -->
   > **T-F5-02 · SPEC-5-001 · Depois da T01.** Explique ao Fábio que agora a tela deixará de usar apenas exemplos. Identifique com ele onde estão os dados no sistema existente e peça aprovação da tarefa. Mostre o que pode ser lido e o que continua sem informação. Em ambiente autorizado, prove que quem não tem permissão não vê valores e que dado ausente não vira aprovado. Peça o teste antes de encerrar. Sem versão vigente ou permissão comprovada, não substituir código nem afirmar integração.
