@@ -56,7 +56,7 @@
   > **Como concluir:** Prova F3/F4, permissões e recuperação. Prova: Teste de atraso, reabertura, recusa e valores. Dependência: T01; ambiente de teste adequado. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
 - [ ] Demonstrar o percurso das cinco fases @Maestro <!-- id:1a7fa589-2905-468a-a599-f5d221625009 -->
-  > **T-F5-09 · SPEC-5-003 · Condicionada.** Peça ao Fábio que escolha um cenário autorizado e quem deve acompanhar; não presuma caso real. Explique a sequência da entrada até o fechamento e apresente um passo de cada vez. Mostre o que deve acontecer, anote a confirmação ou falha e registre explicitamente tudo que não foi testado. Não enviar para cliente real nem movimentar dinheiro em teste.
+  > **T-F5-09 · SPEC-5-003 · Condicionada.** Peça ao Fábio que escolha um cenário autorizado e quem deve acompanhar; não presuma caso real. Explique a sequência da entrada até o fechamento e apresente um passo de cada vez. Mostre o que deve acontecer, anote a confirmação ou falha e registre explicitamente tudo que não foi testado. Uma etapa obrigatória não testada impede considerar o percurso integral aprovado. Não enviar para cliente real nem movimentar dinheiro em teste.
   > **Como concluir:** Fluxo completo com faltas e decisões identificadas. Prova: Evidência por etapa e negativa de fechamento indevido. Dependência: T02–T04 e regressões aplicáveis. O Maestro registra evidência e aguarda aceite explícito antes de avançar.
 
 - [ ] Reunir provas e decidir a entrada em operação @Maestro <!-- id:0ab1b790-ab86-4517-88d9-c8400bbb25c9 -->

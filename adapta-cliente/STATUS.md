@@ -12,7 +12,7 @@ Utilizar o projeto vigente do Fábio e preservar tudo que já existe. O submódu
 
 ## Fase 4 encerrada com ressalvas
 
-Ramon aprovou seu fechamento e a abertura da F5 em 07/12. Registros de T-F4-001 a 008 e aceites relatados foram revisados documentalmente. A demonstração de T-F4-008 usou cenário de teste, não percorreu atraso e reabertura no mesmo ciclo e não foi prova dos donos reais das áreas. Há inconsistência documental na T-F4-006 e lacunas de vínculo na trilha. Confira `05_entregas/fase-4/check-fase-4.md`; a F5 deverá validar os pontos sem declarar testes inexistentes.
+Ramon aprovou seu fechamento e a abertura da F5 em 07/12. Registros de T-F4-001 a 008 e aceites relatados foram revisados documentalmente. A demonstração de T-F4-008 usou cenário de teste, não percorreu atraso e reabertura no mesmo ciclo e não foi prova dos donos reais das áreas. A divergência de status da T-F4-006 foi reconciliada; permanecem limites da prova humana e lacunas de vínculo na trilha. Confira `05_entregas/fase-4/check-fase-4.md`; a F5 deverá validar os pontos sem declarar testes inexistentes.
 
 ## Pendências práticas
 
