@@ -1,21 +1,23 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-02 — Ligar a visão às informações permitidas do sistema**
+- task_id: **T-F5-02 — Ligar a visão às informações permitidas do sistema** — **CONCLUÍDA**
 - champion: Fábio
 - spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
-- etapa: **aguardando_teste_humano**
+- etapa: **concluida**
 - autorizacao_implementacao: confirmada 07/12/2026 14:41 — "Autorizo implementar a T-F5-02: pedido da Maria e pode criar o usuário de ensaio"
-- teste_humano: **em correção visual**, sem aceite declarado. Em 07/12 21:37 ele relatou: "o botão 'Pedir os valores ao servidor' não parece botão: ele está transparente e o contorno, no meu monitor, não dá para ver. No mais, tudo funcionou conforme você descreveu." Correção nas v0.0.297–298; conferência reenviada; **aceite ainda não dado**.
-- verificacao_automatica: passou — **27/27** em 07/12 (`scripts/tf5002-prova-tela.py`), nos dois papéis, com 4 critérios novos de legibilidade do botão (fundo próprio, contraste 19,3:1, opacidade 1, borda visível nos secundários a 2,56:1). Administrador: pedido real da Maria com os 7 pontos conferidos. Usuário de área: vê só o pedido dele, **sem nenhum valor**, e o pedido de valores recebe **403** com a negativa em português. **Zero gravação** nas duas telas. QA do Skip verde na v0.0.298.
-- aprendizado: pendente
-- ultima_acao: correção visual da v0.0.297 (botão sólido) e v0.0.298 (variante `outline` do componente com `border-slate-400` em vez da borda do tema, quase branca). Antes: T-F5-02 implementada (v0.0.283→**0.0.296**, build `95b6e24`): rota `/prontidao-fechamento` lendo dados reais, tela ligada a ela, usuário de ensaio de área criado. **Quatro defeitos meus corrigidos na execução** — hook grande demais não subia (404 silencioso), tela abria no pedido de demonstração, usuário de área recebia erro na lista, negativa de valor saía como "Something went wrong".
-- proxima_acao: **receber a conferência dele sobre o botão corrigido**; com o aceite declarado, concluir a T-F5-02 e só então avaliar a T-F5-03. Não abrir a T-F5-03 sozinho.
+- aceite: **"O botão agora parece botão. Pode concluir a T-F5-02"** — 08/12/2026 08:21.
+- teste_humano: **aprovado 08/12/2026 08:21** — "O botão agora parece botão. Pode concluir a T-F5-02", depois da correção de contraste nas v0.0.297–298. Em 07/12 21:37 ele havia reprovado o botão ("está transparente e o contorno, no meu monitor, não dá para ver") e dito que o resto funcionou.
+- verificacao_automatica: passou — **27/27** em 08/12 (`scripts/tf5002-prova-tela.py`), nos dois papéis, com 4 critérios novos de legibilidade do botão (fundo próprio, contraste 19,3:1, opacidade 1, borda visível nos secundários a 2,56:1). Administrador: pedido real da Maria com os 7 pontos conferidos. Usuário de área: vê só o pedido dele, **sem nenhum valor**, e o pedido de valores recebe **403** com a negativa em português. **Zero gravação** nas duas telas. Revalidação do zero em 08/12 antes da conclusão: **27/27**. QA do Skip verde na v0.0.298.
+- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-08-0821-botao-invisivel-contraste-no-tema.md
+- ultima_acao: T-F5-02 **CONCLUÍDA** (v0.0.298, build `c740ba3`). Fase 5 em **2/10 (20%)**. Correção visual da v0.0.297 (botão sólido) e v0.0.298 (variante `outline` do componente com `border-slate-400` em vez da borda do tema, quase branca).
+- proxima_acao: **aguardar autorização do champion** para abrir a **T-F5-03** (conferir valores da amostra e recebimentos), que depende de definições dele e do Financeiro. Não abrir sozinho. Pendências com dono seguem abertas.
+- T-F5-02: concluída 08/12, v0.0.298 — `05_entregas/T-F5-02-cartao-dados-reais.md`.
 - T-F5-01: concluída em 07/12 (aceite "Fiz os 4 passos e deu certo"), v0.0.282 — `05_entregas/T-F5-01-cartao-prontidao.md`.
 - regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212. Pendências detalhadas em `04_fase-atual/fase.md`.
 - continuidade: preservar a versão vigente (**0.0.298**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-07T21:58:00-03:00
+- atualizado_em: 2026-12-08T08:30:00-03:00
 
 ## T-F5-02 — o que ficou
 
