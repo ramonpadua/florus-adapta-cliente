@@ -1,21 +1,22 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-03 — Conferir valores da amostra e recebimentos das áreas**
+- task_id: **T-F5-03 — Conferir valores da amostra e recebimentos das áreas** — **CONCLUÍDA**
 - champion: Fábio
 - spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
-- etapa: **aguardando_teste_humano**
+- etapa: **concluida**
 - autorizacao_implementacao: **confirmada 08/12/2026 09:19** — "Enviar" no formulário do e-mail do setor, com as decisões: cargo + e-mail no lugar de nome de pessoa, e o desconto como em 30/11 (abatido no acerto final, antes da saída das mercadorias).
-- teste_humano: pendente
-- verificacao_automatica: **passou** — TDD novo `scripts/tf5003-desconto-tdd.py` **23/23** (desconto com pagamento, desconto sem pagamento, pagamento sem desconto, ausência de cobrança, dono com cargo+e-mail) e regressão da T-F5-02 **27/27** (`scripts/tf5002-prova-tela.py`, sem perda). QA do Skip verde na v0.0.299 e 0.0.300.
-- aprendizado: pendente
-- ultima_acao: T-F5-03 implementada (v0.0.299–300). Migration **0067** (`areas_handoff.responsavel_cargo` + `responsavel_email`; Financeiro preenchido com "Financeiro" e financeiro@florus.com.br). Hook da prontidão: linha **"Desconto a abater"**, pendência de dinheiro com cargo+e-mail do setor, e o bloco de dinheiro passou a rodar **fora** do bloco da amostra. **Achado do TDD:** o dinheiro inteiro vivia dentro do `else` da amostra — pedido com cobrança e pagamento e sem amostra não mostrava dinheiro nenhum (o cartão ficava mudo onde havia valor a conferir).
+- teste_humano: **aprovado 08/12/2026 10:42** — "Fiz os 3 passos e deu certo. Pode concluir a T-F5-03", depois de conferir a linha do desconto no pedido de demonstração, a pendência com cargo+e-mail no pedido da Maria e a ausência da linha de desconto onde não há pagamento.
+- aceite: **"Pode concluir a T-F5-03"** — 08/12/2026 10:42.
+- verificacao_automatica: **passou, revalidada do zero em 08/12 antes da conclusão** — TDD `scripts/tf5003-desconto-tdd.py` **23/23** (desconto com pagamento, desconto sem pagamento, pagamento sem desconto, ausência de cobrança, dono com cargo+e-mail) e regressão da T-F5-02 **27/27** (`scripts/tf5002-prova-tela.py`, sem perda). QA do Skip verde na v0.0.299 e 0.0.300.
+- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-08-1045-bloco-de-dinheiro-dentro-da-amostra.md
+- ultima_acao: T-F5-03 **CONCLUÍDA** (v0.0.300, build `bf11814`). Fase 5 em **3/10 (30%)**. Migration **0067** (`areas_handoff.responsavel_cargo` + `responsavel_email`; Financeiro com "Financeiro" e financeiro@florus.com.br). Hook da prontidão: linha **"Desconto a abater"**, pendência de dinheiro com cargo+e-mail do setor, e o bloco de dinheiro passou a rodar **fora** do bloco da amostra.
 - decisoes_do_champion_08/12: (1) **sem nome de pessoa no Financeiro** — a pendência vai para **cargo + e-mail do setor**, para o sistema não parar quando o responsável mudar; (2) **desconto confirmado como em 30/11** — o valor pago nas amostras é **abatido no acerto final, antes da saída das mercadorias**; registrar o direito ao desconto não é abater, e a proposta enviada não é reescrita.
-- proxima_acao: **receber o teste do Fábio** no roteiro (pedido de demonstração CICLO-F5-03-32997 para ver o desconto, e o pedido real da Maria para ver a pendência com dono). Não concluir sem aceite declarado.
+- proxima_acao: **aguardar autorização do champion** para abrir a **T-F5-04** (registrar aceite final e fechamento humano), que depende das regras dele: como chega o aceite, quem registra e quem pode encerrar. Não abrir sozinho. **Pendente com ele:** o pedido de demonstração `CICLO-F5-03-32997` fica vivo até ele decidir se arquiva.
 - regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212.
 - continuidade: preservar a versão vigente (**0.0.300**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-08T10:25:00-03:00
+- atualizado_em: 2026-12-08T10:48:00-03:00
 
 ## T-F5-03 — o que ficou
 
