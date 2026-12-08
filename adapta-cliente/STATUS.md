@@ -1,12 +1,14 @@
 # STATUS — Florus Brasil — Processo Comercial
 
-**Atualizado em:** 07/12/2026 · **Fase atual:** 5, liberada por decisão do consultor · **Progresso:** **1/10 (10%)** — T-F5-01 concluída em 07/12.
+**Atualizado em:** 08/12/2026 · **Fase atual:** 5, liberada por decisão do consultor · **Progresso:** **2/10 (20%)** — T-F5-01 concluída em 07/12 e T-F5-02 em 08/12.
 
 ## Próximo passo
 
-**T-F5-02 — Ligar a visão às informações permitidas do sistema** (a T-F5-01 foi concluída em 07/12, ver abaixo).
+**T-F5-03 — Conferir valores da amostra e recebimentos das áreas** — condicionada às definições do Fábio e do Financeiro (quem ajuda no Financeiro, como aplicam o desconto já decidido e o que fazem em cada exceção). Não abrir sem essas respostas e sem autorização dele.
 
-**T-F5-01 concluída em 07/12** (v0.0.280–282): tela **Prontidão para fechar** no menu, **só leitura** — o componente não lê nem grava dado, e a prova em tela confirmou zero gravação. Dois cenários fictícios: A (sem aceite e sem responsável de área) e B (pagamento divergente). Revalidação **17/17**; aceite do Fábio: *"Fiz os 4 passos e deu certo. Pode concluir a T-F5-01"*. **Defeito encontrado no teste dele:** o item novo no menu escondia os últimos botões em 1280 px; corrigido com o cabeçalho em duas linhas e medido em 1440/1280/1024. Relatório: `05_entregas/T-F5-01-cartao-prontidao.md`. Não iniciar a T02 sem autorização do Fábio.
+**T-F5-02 concluída em 08/12** (v0.0.283–298): a tela **Prontidão para fechar** passou a **ler os dados reais** do pedido escolhido, com os exemplos fictícios preservados e marcados. No pedido da Maria aparecem as **7 pendências com dono** — recebimento não confirmado, aceite final ausente, lote/validade em branco, divergência entre a proposta e o aceite ACE-2026-0037, cobrança COB-2026-0031 sem pagamento, responsável com texto de teste e prazo vencido. **Prova negativa de permissão:** usuário de área vê só o pedido encaminhado a ele, sem valor nenhum, e pedir os valores ao servidor recebe **403** em português. **Zero gravação** nas duas sessões; revalidação **27/27**. **Defeito encontrado no teste dele:** o botão "Pedir os valores ao servidor" não parecia botão — a variante `outline` do tema tinha borda a **1,07:1** sobre branco. Corrigido no botão (sólido, **19,3:1**) e na causa raiz, a variante do componente (**2,56:1**); o critério de contraste entrou na bateria. Aceite: *"O botão agora parece botão. Pode concluir a T-F5-02"*. Relatório: `05_entregas/T-F5-02-cartao-dados-reais.md`.
+
+**T-F5-01 concluída em 07/12** (v0.0.280–282): tela **Prontidão para fechar** no menu, **só leitura** — o componente não lê nem grava dado, e a prova em tela confirmou zero gravação. Dois cenários fictícios: A (sem aceite e sem responsável de área) e B (pagamento divergente). Revalidação **17/17**; aceite do Fábio: *"Fiz os 4 passos e deu certo. Pode concluir a T-F5-01"*. **Defeito encontrado no teste dele:** o item novo no menu escondia os últimos botões em 1280 px; corrigido com o cabeçalho em duas linhas e medido em 1440/1280/1024. Relatório: `05_entregas/T-F5-01-cartao-prontidao.md`.
 
 O detalhamento, tutorial de cada tarefa e pendências estão em `04_fase-atual/fase.md`. Outras tarefas são condicionadas às pré-condições ali indicadas; regressões independentes podem avançar uma por vez.
 
