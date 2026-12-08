@@ -4,18 +4,29 @@
 - task_id: **T-F5-03 — Conferir valores da amostra e recebimentos das áreas**
 - champion: Fábio
 - spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
-- etapa: **aguardando_autorizacao**
-- autorizacao_implementacao: **ausente** — análise entregue em 08/12; nada implementado.
+- etapa: **aguardando_teste_humano**
+- autorizacao_implementacao: **confirmada 08/12/2026 09:19** — "Enviar" no formulário do e-mail do setor, com as decisões: cargo + e-mail no lugar de nome de pessoa, e o desconto como em 30/11 (abatido no acerto final, antes da saída das mercadorias).
 - teste_humano: pendente
-- verificacao_automatica: pendente
+- verificacao_automatica: **passou** — TDD novo `scripts/tf5003-desconto-tdd.py` **23/23** (desconto com pagamento, desconto sem pagamento, pagamento sem desconto, ausência de cobrança, dono com cargo+e-mail) e regressão da T-F5-02 **27/27** (`scripts/tf5002-prova-tela.py`, sem perda). QA do Skip verde na v0.0.299 e 0.0.300.
 - aprendizado: pendente
-- ultima_acao: análise da T-F5-03 contra a SPEC e o sistema real (08/12). Levantado o que já existe da F4: `cobrancas` (valor, valor_pago, estado, reembolso_previsto/forma, dono_pendencia), `movimentos_cobranca` (tipo, divergência, dono), `/cobranca/confirmar-pagamento` (abre pendência com dono e prazo quando o valor não bate) e a tela `DinheiroAmostra`. **Achados:** (1) o hook `/prontidao-fechamento` tem **zero** referência a reembolso/desconto — o cartão de prontidão não mostra o desconto registrado; (2) **27 cobranças** com `reembolso_previsto=true` e `valor_pago=0`, todas de pedidos de ensaio (`20261124-9001`) — nenhum pedido real tem desconto registrado, então o caminho do desconto **nunca foi percorrido com dado real**; (3) a pendência de divergência tem dono "Financeiro" como texto, e `config_cobranca.confirmadores` está vazio — não resolve para uma pessoa; (4) a cobrança real COB-2026-0031 está `observada`, sem pagamento e sem desconto previsto.
+- ultima_acao: T-F5-03 implementada (v0.0.299–300). Migration **0067** (`areas_handoff.responsavel_cargo` + `responsavel_email`; Financeiro preenchido com "Financeiro" e financeiro@florus.com.br). Hook da prontidão: linha **"Desconto a abater"**, pendência de dinheiro com cargo+e-mail do setor, e o bloco de dinheiro passou a rodar **fora** do bloco da amostra. **Achado do TDD:** o dinheiro inteiro vivia dentro do `else` da amostra — pedido com cobrança e pagamento e sem amostra não mostrava dinheiro nenhum (o cartão ficava mudo onde havia valor a conferir).
 - decisoes_do_champion_08/12: (1) **sem nome de pessoa no Financeiro** — a pendência vai para **cargo + e-mail do setor**, para o sistema não parar quando o responsável mudar; (2) **desconto confirmado como em 30/11** — o valor pago nas amostras é **abatido no acerto final, antes da saída das mercadorias**; registrar o direito ao desconto não é abater, e a proposta enviada não é reescrita.
-- proxima_acao: **aguardar a confirmação do e-mail do setor** e a autorização para implementar (mostrar o desconto no cartão de prontidão + pendência com cargo/e-mail em vez de nome genérico). Não implementar antes.
+- proxima_acao: **receber o teste do Fábio** no roteiro (pedido de demonstração CICLO-F5-03-32997 para ver o desconto, e o pedido real da Maria para ver a pendência com dono). Não concluir sem aceite declarado.
 - regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212.
-- continuidade: preservar a versão vigente (**0.0.298**); o código vinculado ao repositório é anterior.
+- continuidade: preservar a versão vigente (**0.0.300**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-08T09:15:00-03:00
+- atualizado_em: 2026-12-08T10:25:00-03:00
+
+## T-F5-03 — o que ficou
+
+| Item | Onde |
+|---|---|
+| Campos novos | `areas_handoff.responsavel_cargo` e `responsavel_email` (migration 0067) |
+| Desconto | linha **Desconto a abater** no grupo *Amostra e dinheiro*, lendo `cobrancas.reembolso_previsto` |
+| Pendência | dono = cargo + e-mail do setor Financeiro, nunca o nome de quem registrou o pagamento |
+| Prova | `scripts/tf5003-desconto-tdd.py` — **23/23** · regressão T-F5-02 **27/27** |
+| Demonstração | pedido `CICLO-F5-03-32997` (amostra paga com desconto) · `scripts/tf5003-demonstracao.py` |
+| Relatório | `05_entregas/T-F5-03-desconto-e-pendencias.md` |
 
 ## T-F5-02 — o que ficou
 
