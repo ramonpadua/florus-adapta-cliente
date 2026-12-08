@@ -10,11 +10,12 @@
 - verificacao_automatica: pendente
 - aprendizado: pendente
 - ultima_acao: análise da T-F5-03 contra a SPEC e o sistema real (08/12). Levantado o que já existe da F4: `cobrancas` (valor, valor_pago, estado, reembolso_previsto/forma, dono_pendencia), `movimentos_cobranca` (tipo, divergência, dono), `/cobranca/confirmar-pagamento` (abre pendência com dono e prazo quando o valor não bate) e a tela `DinheiroAmostra`. **Achados:** (1) o hook `/prontidao-fechamento` tem **zero** referência a reembolso/desconto — o cartão de prontidão não mostra o desconto registrado; (2) **27 cobranças** com `reembolso_previsto=true` e `valor_pago=0`, todas de pedidos de ensaio (`20261124-9001`) — nenhum pedido real tem desconto registrado, então o caminho do desconto **nunca foi percorrido com dado real**; (3) a pendência de divergência tem dono "Financeiro" como texto, e `config_cobranca.confirmadores` está vazio — não resolve para uma pessoa; (4) a cobrança real COB-2026-0031 está `observada`, sem pagamento e sem desconto previsto.
-- proxima_acao: **aguardar a autorização do champion** para implementar o plano apresentado (mostrar o desconto no cartão de prontidão e tratar desconto sem pagamento como pendência nomeada). Não implementar antes.
+- decisoes_do_champion_08/12: (1) **sem nome de pessoa no Financeiro** — a pendência vai para **cargo + e-mail do setor**, para o sistema não parar quando o responsável mudar; (2) **desconto confirmado como em 30/11** — o valor pago nas amostras é **abatido no acerto final, antes da saída das mercadorias**; registrar o direito ao desconto não é abater, e a proposta enviada não é reescrita.
+- proxima_acao: **aguardar a confirmação do e-mail do setor** e a autorização para implementar (mostrar o desconto no cartão de prontidão + pendência com cargo/e-mail em vez de nome genérico). Não implementar antes.
 - regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212.
 - continuidade: preservar a versão vigente (**0.0.298**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-08T09:05:00-03:00
+- atualizado_em: 2026-12-08T09:15:00-03:00
 
 ## T-F5-02 — o que ficou
 
