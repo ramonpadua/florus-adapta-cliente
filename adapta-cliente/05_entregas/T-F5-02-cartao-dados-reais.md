@@ -20,7 +20,7 @@ leitura (`/prontidao-fechamento`) e a de apoio (`/prontidao-fechamento/pedidos`)
 |---|---|---|
 | Proposta e envio | proposta 2026-0077 v1, revisada em 25/11/2026; validade 09/12/2026; envio ENV-2026-0012 por WhatsApp | recebimento **não confirmado** |
 | Próxima ação | FU-2026-0001, prazo 30/11/2026 | **atrasada há 7 dias** |
-| Aceite final | nenhum acepte final registrado | **não confirmado** |
+| Aceite final | nenhum aceite final registrado | **não confirmado** |
 | Amostra e dinheiro | aceite ACE-2026-0037 aprovado, lote e validade em branco; tabela dentro da proposta marca as amostras como **não aprovadas** | **divergência** |
 | Cobrança | COB-2026-0031, R$ 300,00, observada; nenhum pagamento; envio da amostra não liberado | **pendente** |
 | Áreas | Regulatório / Qualidade, responsável "Teste do nome da pessoa", prazo 07/12/2026 | **prazo vencido** |
