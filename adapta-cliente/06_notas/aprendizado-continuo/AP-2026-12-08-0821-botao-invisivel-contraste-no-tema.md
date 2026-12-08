@@ -1,0 +1,1 @@
+- 2026-12-08T08:21:00-03:00 · task T-F5-02 · capturado AP-2026-12-08-0821-botao-invisivel-contraste-no-tema (elemento interativo se mede antes do aceite — contraste ≥4,5:1 no texto e ≥2–3:1 na borda; defeito de tema se corrige na definição do componente e se varre as telas que a usam; evidência: reprovação em tela + v0.0.297-298 + critérios O na bateria 27/27)
