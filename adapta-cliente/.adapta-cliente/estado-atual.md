@@ -1,23 +1,20 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-02 — Ligar a visão às informações permitidas do sistema** — **CONCLUÍDA**
+- task_id: **T-F5-03 — Conferir valores da amostra e recebimentos das áreas**
 - champion: Fábio
 - spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
-- etapa: **concluida**
-- autorizacao_implementacao: confirmada 07/12/2026 14:41 — "Autorizo implementar a T-F5-02: pedido da Maria e pode criar o usuário de ensaio"
-- aceite: **"O botão agora parece botão. Pode concluir a T-F5-02"** — 08/12/2026 08:21.
-- teste_humano: **aprovado 08/12/2026 08:21** — "O botão agora parece botão. Pode concluir a T-F5-02", depois da correção de contraste nas v0.0.297–298. Em 07/12 21:37 ele havia reprovado o botão ("está transparente e o contorno, no meu monitor, não dá para ver") e dito que o resto funcionou.
-- verificacao_automatica: passou — **27/27** em 08/12 (`scripts/tf5002-prova-tela.py`), nos dois papéis, com 4 critérios novos de legibilidade do botão (fundo próprio, contraste 19,3:1, opacidade 1, borda visível nos secundários a 2,56:1). Administrador: pedido real da Maria com os 7 pontos conferidos. Usuário de área: vê só o pedido dele, **sem nenhum valor**, e o pedido de valores recebe **403** com a negativa em português. **Zero gravação** nas duas telas. Revalidação do zero em 08/12 antes da conclusão: **27/27**. QA do Skip verde na v0.0.298.
-- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-08-0821-botao-invisivel-contraste-no-tema.md
-- ultima_acao: T-F5-02 **CONCLUÍDA** (v0.0.298, build `c740ba3`). Fase 5 em **2/10 (20%)**. Correção visual da v0.0.297 (botão sólido) e v0.0.298 (variante `outline` do componente com `border-slate-400` em vez da borda do tema, quase branca).
-- proxima_acao: **aguardar autorização do champion** para abrir a **T-F5-03** (conferir valores da amostra e recebimentos), que depende de definições dele e do Financeiro. Não abrir sozinho. Pendências com dono seguem abertas.
-- T-F5-02: concluída 08/12, v0.0.298 — `05_entregas/T-F5-02-cartao-dados-reais.md`.
-- T-F5-01: concluída em 07/12 (aceite "Fiz os 4 passos e deu certo"), v0.0.282 — `05_entregas/T-F5-01-cartao-prontidao.md`.
-- regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212. Pendências detalhadas em `04_fase-atual/fase.md`.
+- etapa: **aguardando_autorizacao**
+- autorizacao_implementacao: **ausente** — análise entregue em 08/12; nada implementado.
+- teste_humano: pendente
+- verificacao_automatica: pendente
+- aprendizado: pendente
+- ultima_acao: análise da T-F5-03 contra a SPEC e o sistema real (08/12). Levantado o que já existe da F4: `cobrancas` (valor, valor_pago, estado, reembolso_previsto/forma, dono_pendencia), `movimentos_cobranca` (tipo, divergência, dono), `/cobranca/confirmar-pagamento` (abre pendência com dono e prazo quando o valor não bate) e a tela `DinheiroAmostra`. **Achados:** (1) o hook `/prontidao-fechamento` tem **zero** referência a reembolso/desconto — o cartão de prontidão não mostra o desconto registrado; (2) **27 cobranças** com `reembolso_previsto=true` e `valor_pago=0`, todas de pedidos de ensaio (`20261124-9001`) — nenhum pedido real tem desconto registrado, então o caminho do desconto **nunca foi percorrido com dado real**; (3) a pendência de divergência tem dono "Financeiro" como texto, e `config_cobranca.confirmadores` está vazio — não resolve para uma pessoa; (4) a cobrança real COB-2026-0031 está `observada`, sem pagamento e sem desconto previsto.
+- proxima_acao: **aguardar a autorização do champion** para implementar o plano apresentado (mostrar o desconto no cartão de prontidão e tratar desconto sem pagamento como pendência nomeada). Não implementar antes.
+- regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212.
 - continuidade: preservar a versão vigente (**0.0.298**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-08T08:30:00-03:00
+- atualizado_em: 2026-12-08T09:05:00-03:00
 
 ## T-F5-02 — o que ficou
 
