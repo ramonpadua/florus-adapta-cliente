@@ -1,22 +1,42 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-03 — Conferir valores da amostra e recebimentos das áreas** — **CONCLUÍDA**
+- task_id: **T-F5-04 — Registrar aceite final e fechamento humano** — **CONCLUÍDA**
 - champion: Fábio
 - spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
 - etapa: **concluida**
-- autorizacao_implementacao: **confirmada 08/12/2026 09:19** — "Enviar" no formulário do e-mail do setor, com as decisões: cargo + e-mail no lugar de nome de pessoa, e o desconto como em 30/11 (abatido no acerto final, antes da saída das mercadorias).
-- teste_humano: **aprovado 08/12/2026 10:42** — "Fiz os 3 passos e deu certo. Pode concluir a T-F5-03", depois de conferir a linha do desconto no pedido de demonstração, a pendência com cargo+e-mail no pedido da Maria e a ausência da linha de desconto onde não há pagamento.
-- aceite: **"Pode concluir a T-F5-03"** — 08/12/2026 10:42.
-- verificacao_automatica: **passou, revalidada do zero em 08/12 antes da conclusão** — TDD `scripts/tf5003-desconto-tdd.py` **23/23** (desconto com pagamento, desconto sem pagamento, pagamento sem desconto, ausência de cobrança, dono com cargo+e-mail) e regressão da T-F5-02 **27/27** (`scripts/tf5002-prova-tela.py`, sem perda). QA do Skip verde na v0.0.299 e 0.0.300.
-- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-08-1045-bloco-de-dinheiro-dentro-da-amostra.md
-- ultima_acao: T-F5-03 **CONCLUÍDA** (v0.0.300, build `bf11814`). Fase 5 em **3/10 (30%)**. Migration **0067** (`areas_handoff.responsavel_cargo` + `responsavel_email`; Financeiro com "Financeiro" e financeiro@florus.com.br). Hook da prontidão: linha **"Desconto a abater"**, pendência de dinheiro com cargo+e-mail do setor, e o bloco de dinheiro passou a rodar **fora** do bloco da amostra.
-- decisoes_do_champion_08/12: (1) **sem nome de pessoa no Financeiro** — a pendência vai para **cargo + e-mail do setor**, para o sistema não parar quando o responsável mudar; (2) **desconto confirmado como em 30/11** — o valor pago nas amostras é **abatido no acerto final, antes da saída das mercadorias**; registrar o direito ao desconto não é abater, e a proposta enviada não é reescrita.
-- proxima_acao: **aguardar autorização do champion** para abrir a **T-F5-04** (registrar aceite final e fechamento humano), que depende das regras dele: como chega o aceite, quem registra e quem pode encerrar. Não abrir sozinho. **Pendente com ele:** o pedido de demonstração `CICLO-F5-03-32997` fica vivo até ele decidir se arquiva.
+- autorizacao_implementacao: **confirmada 08/12/2026 14:47** — *"Autorizo implementar a T-F5-04 como proposto"*, depois das três definições dele: aceite por e-mail; registra vendedor dono e gestor; encerra vendedor dono e gestor.
+- teste_humano: **aprovado 08/12/2026 15:42** — *"Os 3 passos da T-F5-04 deram certo. Pode concluir."* (passo 1: aceite pendente, sem botão de encerrar; passo 2: aceite registrado com quem confirmou e o trecho; passo 3: encerrado, com histórico e botão de reabrir).
+- aceite: **"Pode concluir"** — 08/12/2026 15:42.
+- verificacao_automatica: **passou, revalidada do zero antes da conclusão** — TDD `scripts/tf5004-fechamento-tdd.py` **37/37**; prova em tela `scripts/tf5004-prova-tela.py` **33/33** (contraste medido em 4 estados e data do aceite conferida); regressões **23/23** (T-F5-03) e **27/27** (T-F5-02, em 3 rodadas seguidas). QA do Skip verde da v0.0.302 à v0.0.307.
+- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-08-1545-data-calendario-e-o-fuso-que-recua-um-dia.md
+- ultima_acao: T-F5-04 **CONCLUÍDA** (v0.0.307). Fase 5 em **4/10 (40%)**. Migration **0068** (coleção `fechamentos` + alçadas `registrar_aceite_final`, `encerrar_pedido`, `reabrir_fechamento`). Hooks `fechamento.js` (aceite, encerrar, reabrir) e `fechamento_situacao.js` (leitura). Bloco **Fechamento do pedido** no cartão de prontidão; as recusas são decididas no **servidor**.
+- decisoes_do_champion_08/12: (1) **o cliente confirma o aceite por E-MAIL** — o sistema não lê caixa de e-mail; o registro guarda de quem veio, a data, o trecho e quem digitou; (2) **registra o aceite: vendedor dono do pedido e gestor**; (3) **encerra o pedido: vendedor dono do pedido e gestor**; (4) reabrir exige motivo ≥10 e não apaga o anterior. Do dia anterior seguem: Financeiro por **cargo + e-mail do setor**, e o desconto da amostra **abatido no acerto final**, antes da saída das mercadorias.
+- proxima_acao: **aguardar autorização do champion** para abrir a **T-F5-05** (indicadores com fonte e cobertura). T-F5-07 e T-F5-08 seguem elegíveis desde a T01. Nenhuma abre sozinha. **Pendente com ele, sem bloquear:** arquivar os pedidos de demonstração `CICLO-F5-04-A/B/C` e `CICLO-F5-03-32997` quando quiser; preencher os responsáveis das 9 áreas restantes.
 - regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit nem o PDF 2026-0212.
-- continuidade: preservar a versão vigente (**0.0.300**); o código vinculado ao repositório é anterior.
+- continuidade: preservar a versão vigente (**0.0.307**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-08T10:48:00-03:00
+- atualizado_em: 2026-12-08T15:55:00-03:00
+
+## T-F5-04 — o que ficou
+
+| Item | Onde |
+|---|---|
+| Coleção e alçadas | `pocketbase/migrations/0068_create_fechamentos.js` |
+| Escrita (aceite · encerrar · reabrir) | `pocketbase/hooks/fechamento.js` |
+| Leitura da situação | `pocketbase/hooks/fechamento_situacao.js` |
+| Bloco na tela | `src/components/FechamentoPedido.tsx` (ligado em `ProntidaoFechamento.tsx`) |
+| Prova | TDD **37/37** · tela **33/33** · regressões **23/23** e **27/27** |
+| Relatório | `05_entregas/T-F5-04-aceite-final-e-fechamento.md` |
+
+**A trava não mora na tela nem na RLS:** `pedidos` aceita escrita de qualquer pessoa autenticada
+desde a migration 0001, então a condição de encerrar é verificada no hook. A tela só repete o que o
+servidor respondeu — esconder botão não é trava.
+
+**Três defeitos meus corrigidos nesta task:** funções declaradas fora dos callbacks (o JSVM do
+PocketBase executa cada callback em pool separado; tudo foi reescrito inline em dois arquivos); a
+data-calendário convertida no fuso do Brasil, que fazia o aceite de 08/12 aparecer como **07/12**; e
+"Valor conferido: R$ 0,00" em pedido sem proposta, que é afirmar zero.
 
 ## T-F5-03 — o que ficou
 
@@ -39,8 +59,8 @@
 | Prova | `scripts/tf5002-prova-tela.py` — **27/27** · `artifacts/tf5002-1-dados-reais.png`, `tf5002-3-usuario-de-area.png`, `tf5002-4-negativa-valor.png` |
 | Relatório | `05_entregas/T-F5-02-cartao-dados-reais.md` |
 
-Nenhuma coleção, campo ou migration criada. A rota de diagnóstico usada no troubleshooting foi
-**removida** (v0.0.296) e a remoção foi conferida: responde 404.
+Nenhuma coleção, campo ou migration criada na T-F5-02. A rota de diagnóstico usada no
+troubleshooting foi **removida** (v0.0.296) e a remoção foi conferida: responde 404.
 
 ## Correção visual pedida pelo champion (07/12/2026, 21:37)
 
