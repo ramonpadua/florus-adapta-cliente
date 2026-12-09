@@ -4,16 +4,16 @@
 - task_id: **T-F5-08 — Revalidar proposta e encaminhamentos**
 - champion: Fábio
 - spec: **SPEC-5-003** (Validação transversal), lida da cópia `work/fase5/spec-5-003-validacao-transversal.md`
-- etapa: **aguardando_teste_humano**
+- etapa: **concluida**
 - autorizacao_implementacao: **confirmada 09/12/2026 11:00** — *"Pode implementar"*
-- teste_humano: **pendente**
+- teste_humano: **aprovado 09/12/2026 13:53** — *"Funcionou."* (4 passos: menu Fila=1 e Encaminhamentos=1; Fila só a Maria; Encaminhamentos só o HND-2026-0014; Trilha abre)
 - verificacao_automatica: **passou** — v0.0.318→320. `tf5008-tdd` **20/20** (Trilha honesta), `tf5008-fila-tdd` **8/8** (Fila limpa), `tf5008-f3f4` **60/60** (matriz F3/F4 incl. atraso→escalonamento→timeout→reabertura no MESMO ciclo), `tf5008-prova-tela` **22/22**. Regressões: **44/44** (T-F4-006), **37/37** (T-F5-04), **23/23** (T-F5-03), **22/22** (T-F5-05 TDD), **22/22** (T-F5-06 TDD), **21/21** (T-F5-06 trava); telas **27/27**, **22/22**, **33/33**, **19/19**. QA do Skip verde em 318/319/320.
-- aprendizado: pendente (capturar na conclusão)
-- ultima_acao: T-F5-08 **implementada** (v0.0.320). Quatro defeitos reais corrigidos: (A) evento de sucesso da Trilha gravado ANTES de `e.next()` — 53 eventos × 41 envios, `2026-0094` com 2 eventos e 1 envio; agora só grava depois do envio existir; (B) consequência de A, 4 folders com evento de sucesso e zero envio; (C) Fila mostrava pedido arquivado e não reconhecia `CICLO` — 8 abertas, 6 de pedidos arquivados → agora 1 (a da Maria); (D) tela de Encaminhamentos não filtrava `CICLO` (9 registros de ensaio) e o menu somava `escalar`+`atrasados`, contando o mesmo caso duas vezes (menu 2 × tela 1) → agora união `para_atencao` e menu 1 = lista 1.
-- proxima_acao: **aguardar o teste humano do champion** (4 passos) e o aceite; nada mais é alterado até lá.
+- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-09-1355-trilha-so-registra-o-que-aconteceu.md
+- ultima_acao: T-F5-08 **CONCLUÍDA** (v0.0.320). Fase 5 em **7/10 (70%)**. Revalidação do zero em 09/12: 20/20 + 8/8 + 60/60 + 22/22 e regressões 22/22, 21/21, 22/22, 37/37, 23/23. A diferença histórica da Trilha ficou **parada em 13** com 75 eventos novos — a correção impede diferença nova.
+- proxima_acao: **aguardar autorização do champion** para abrir a próxima task — a **T-F5-07** (revalidar entrada, catálogo e cálculo) é a seguinte na ordem e está elegível; **T-F5-09** e **T-F5-10** seguem condicionadas. Nenhuma abre sozinha.
 - regra: T-F5-08 é **regressão**, não construção. Cada item da matriz termina PASS / FALHA / NÃO TESTADO / NÃO APLICÁVEL. **NÃO TESTADO declarado:** donos reais das 9 áreas (pendência do champion).
 - continuidade: versão vigente **0.0.320**; o código no repositório de documentos é anterior.
-- atualizado_em: 2026-12-09T11:40:00-03:00
+- atualizado_em: 2026-12-09T14:05:00-03:00
 
 ## T-F5-08 — o que foi provado (matriz)
 
