@@ -1,22 +1,33 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-05 — Mostrar indicadores com fonte e cobertura** — **CONCLUÍDA**
+- task_id: **T-F5-06 — Avaliar qualidade comercial e regulatória** — **EM ANÁLISE**
 - champion: Fábio
-- spec: `04_fase-atual/specs/spec-5-001-fechamento-governanca.md`
-- etapa: **concluida**
-- autorizacao_implementacao: **confirmada 08/12/2026** — *"Abrir a T-F5-05"*, depois das duas decisões dele: (1) dois tempos, e ele corrigiu a régua no meio da análise (*"Precisamos medir 2 tempos: tempo em que o cliente foi atendido até quando o cliente preparou a proposta. Outro tempo é quando o vendedor cria a proposta e envia para o cliente."*); (2) *"Atendimento: usar o registro do pedido como referência e declarar na tela"* — **sem campo novo de atendimento**.
-- teste_humano: **aprovado 09/12/2026 09:08** — *"Os 4 passos da T-F5-05 deram certo. Pode concluir."* (passo 1 menu; passo 2 tempo 2 com 15,09 h e n=1; passo 3 tempo 1 nomeado como registro do pedido, com as duas datas e 56 dias; passo 4 lacuna como "não calculável", nunca 0%).
-- aceite: **"Os 4 passos da T-F5-05 deram certo. Pode concluir."** — 09/12/2026 09:08.
-- verificacao_automatica: **passou, revalidada do zero em 09/12 antes da conclusão** — TDD `scripts/tf5005-tdd.py` **22/22**; prova em tela `scripts/tf5005-prova-tela.py` **22/22** (inclui contraste dos botões e ausência de erro de runtime); regressões **37/37** (T-F5-04), **23/23** (T-F5-03) e **27/27** (T-F5-02). QA do Skip verde da v0.0.308 à v0.0.315.
-- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-09-0908-horas-uteis-fuso-e-filtro-declarado.md
-- ultima_acao: T-F5-05 **CONCLUÍDA** (v0.0.315). Fase 5 em **5/10 (50%)**. Tela nova **Indicadores** (gestor/admin) com os dois tempos; função `horasUteis` em `src/lib/baseline.ts`; Relatório de Baseline com a base corrigida (**2 pedidos reais de 186**, contra os 145 que contava antes). Nenhuma migration e nenhuma coleção nova — só leitura.
-- decisoes_do_champion_08/12_TF5-05: (1) **dois tempos** — registro→proposta e proposta→envio; (2) o tempo 1 usa o **registro do pedido**, declarado na tela como tal, **sem campo de atendimento**; (3) meta de **24 h úteis ±20%** como linha de comparação, nunca no lugar do medido.
-- proxima_acao: **aguardar autorização do champion** para abrir a próxima task — a **T-F5-06** (qualidade comercial e regulatória) é a seguinte na ordem e está condicionada; **T-F5-07 e T-F5-08** seguem elegíveis desde a T01. Nenhuma abre sozinha. **Pendentes com ele, sem bloquear:** arquivar os pedidos de demonstração `CICLO-F5-04-A/B/C` e `CICLO-F5-03-32997` quando quiser; preencher os responsáveis das 9 áreas restantes; nome correto no `HND-2026-0014`.
-- regra: uma task por vez; não pedir de novo o prazo de 5 dias, o valor de R$ 300 por kit, o PDF 2026-0212 nem as definições de tempo já dadas.
+- spec: **SPEC-5-002 (Guardião de qualidade comercial e regulatória) — NÃO está em `04_fase-atual/specs/`**; lida da cópia de trabalho do consultor (`work/fase5/spec-5-002-guardiao-qualidade.md`). As três SPECs da Fase 5 estão ausentes do repositório do cliente — ver observação abaixo.
+- etapa: **aguardando_autorizacao**
+- autorizacao_implementacao: **ausente** — o pedido "Abrir a T-F5-06" é seleção de task, não autorização de implementação.
+- teste_humano: pendente
+- verificacao_automatica: pendente
+- aprendizado: pendente
+- ultima_acao: T-F5-06 analisada (09/12). Estado real medido: **13 blocos de conteúdo vivos** (5 aprovados com fonte e vigência; **8 com pendência** — os 5 blocos do folder `FOLD-0001-v2`…`FOLD-0005-v2` e os 3 complementos da proposta `PROP-0002` entendimento, `PROP-0021` procedimentos, `PROP-0023` matérias-primas), batendo com as pendências P1 e P5 já registradas. Nada implementado.
+- proxima_acao: **aguardar a decisão do champion** sobre o que é pendência crítica e quem é o dono a quem mostrar (SPEC-5-002, pré-condição 2) e a autorização de implementação.
+- regra: uma task por vez; a T-F5-06 é **candidata**: nada de rotina ativa, agente, conector, execução agendada ou envio. Sem essas decisões, só verificação **manual e só leitura**.
 - continuidade: preservar a versão vigente (**0.0.315**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-09T09:20:00-03:00
+- atualizado_em: 2026-12-09T09:35:00-03:00
+
+## T-F5-06 — a lacuna documental que preciso declarar
+
+`04_fase-atual/specs/` contém **somente as SPECs da Fase 4** (`spec-4-001` a `spec-4-004`) e o
+índice. As três SPECs da Fase 5 — **5-001 (fechamento e governança)**, **5-002 (guardião de
+qualidade)** e **5-003 (validação transversal)** — **não estão no repositório**, embora a tabela de
+tasks e o tutorial de cada uma as citem como fonte.
+
+As tarefas T-F5-01 a T-F5-05 foram construídas a partir da cópia de trabalho do consultor
+(`work/fase5/`), não do repositório. Isso significa que **quem abrir o projeto não consegue ler o
+critério que eu segui**. Fica registrado como pendência do consultor (publicar as três SPECs e
+atualizar `04_fase-atual/specs/00-INDICE.md`, que hoje se anuncia como "SPECs da Fase 4"). Não é
+motivo para parar a T-F5-06, mas precisa de dono.
 
 ## T-F5-05 — o que ficou
 
