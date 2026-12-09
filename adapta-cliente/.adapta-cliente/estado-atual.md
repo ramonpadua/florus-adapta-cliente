@@ -3,51 +3,54 @@
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas)
 - task_id: **T-F5-07 — Revalidar entrada, catálogo e cálculo**
 - champion: Fábio
-- spec: **SPEC-5-003** (Validação transversal), linhas **F1 entrada/pipe**, **F1 acesso** e **F2 catálogo/cálculo**; lida da cópia `work/fase5/spec-5-003-validacao-transversal.md`
-- etapa: **aguardando_autorizacao**
-- autorizacao_implementacao: **ausente**
+- spec: **SPEC-5-003** (Validação transversal), linhas F1 entrada/pipe, F1 acesso, F2 catálogo/cálculo
+- etapa: **aguardando_teste_humano**
+- autorizacao_implementacao: **confirmada 09/12/2026 14:35** — *"Pode"*
 - teste_humano: **pendente**
-- verificacao_automatica: **pendente** — nada alterado no produto
-- aprendizado: pendente
-- ultima_acao: T-F5-07 **analisada** em 09/12/2026, com o recorte F1–F2 **já executado em leitura** (nenhum código alterado). **Três FALHAS reais encontradas**, duas delas no cálculo: **(A) ANVISA é somada POR LINHA, não por produto** — duas linhas do mesmo produto com R$ 450 geraram **R$ 900** de ANVISA (a regra do champion de 20/10 é "uma vez por produto", o hook fez `anvisaTotal = anvisaUn` dentro do laço); **(B) a trilha de preço diz "vigente" 81,11 para o produto 125231, e o catálogo tem 68,25** — divergência entre as duas fontes, justamente o que o consultor mandou não somar sem comprovar; **(C) produto não aprovado só é barrado se o campo `produto_nome` vier preenchido** — pela API direta o create dá 400 genérico; preenchido, cai em `nao_calculavel` com pendência nomeada (funciona, mas por acidente do campo obrigatório). **O que passou:** duplicidade de pedido negada; campos obrigatórios exigidos; RLS bloqueia leitura de pedido alheio (0 itens) e criação em nome de outro (400); conversão `kg = qtd × tamanho ÷ 1000` correta; lote abaixo do mínimo sugere o mínimo e alerta sem travar; exceção sem motivo negada e com motivo registrada; produto inexistente vira `nao_calculavel`.
-- proxima_acao: **aguardar autorização do champion** para implementar o plano da T-F5-07.
-- regra: T-F5-07 é **regressão**; cada linha termina PASS / FALHA / NÃO TESTADO / NÃO APLICÁVEL. **Falha não se corrige em silêncio** — a SPEC manda parar, registrar cenário e evidência e abrir correção pelo processo.
-- continuidade: versão vigente **0.0.320**; o código no repositório de documentos é anterior.
-- atualizado_em: 2026-12-09T15:20:00-03:00
+- verificacao_automatica: **passou** — v0.0.321→324. `tf5007-tdd` **16/16**, `tf5007-f1f2` **35/35** (matriz F1–F2), `tf5008-tdd` **20/20**, `tf5008-fila-tdd` **8/8**, `tf5006-tdd` **22/22**, `tf5005-tdd` **22/22**, `tf5004-fechamento-tdd` **37/37**, `tf5003-desconto-tdd` **23/23**, `tf4006-tdd` **44/44**; telas **22/22**, **19/19**, **33/33**. QA do Skip verde em 321/322/323/324.
+- aprendizado: pendente (capturar na conclusão)
+- ultima_acao: T-F5-07 **implementada** (v0.0.324). **Cinco defeitos reais corrigidos**, além dos três da análise: **(A) ANVISA somada por linha** no `calculo_investimento.js` (CREATE e UPDATE) — agora `anvisaJaCobrada` por produto; **(A2) a MESMA falha na tela**, na `Cotacao.tsx` — duas linhas do mesmo produto mostravam R$ 450 cada e o Total Geral saía R$ 450 mais alto (4.696,25 → **4.246,25**); **(B) trilha de preço com "vigente" fantasma** — o rollback não desmarcava o registro revertido; agora desmarca com `substituido_por`, e o dado histórico foi corrigido pelo caminho oficial (rollback com motivo), não por escrita direta; **(C) produto não aprovado** morria em "Failed to create record" — agora vira `nao_calculavel` com o motivo escrito; **(D) o formulário do pedido caía inteiro** (`Criado com o Skip`) quando `quantidade` ou `tamanho` vinham como NÚMERO — `item.quantidade.replace is not a function`, `tamanho.trim is not a function`; corrigido em `Cotacao.tsx` e `FormularioPedido.tsx` com `String(...)` antes de operar, incluindo `parseValor` e `extrairTamanho`.
+- proxima_acao: **aguardar o teste humano do champion** (4 passos) e o aceite; nada mais é alterado até lá.
+- regra: T-F5-07 é **regressão**; cada linha termina PASS / FALHA / NÃO TESTADO / NÃO APLICÁVEL. **NÃO TESTADO declarado:** conferência do Financeiro e da área técnica sobre o preço (a SPEC pede); prova feita com dados de ensaio.
+- continuidade: versão vigente **0.0.324**; o código no repositório de documentos é anterior.
+- atualizado_em: 2026-12-09T17:55:00-03:00
 
-## T-F5-07 — o que a análise encontrou (nada corrigido ainda)
+## T-F5-07 — matriz F1–F2 (SPEC-5-003)
 
-### A. ANVISA somada por linha, quando a regra é uma vez por produto
-`calculo_investimento.js` faz, dentro do laço de itens: `const anvisaTotal = anvisaUn` e depois `compProjeto.anvisa += anvisaTotal`. Com **duas linhas do mesmo produto** a R$ 450, o projeto somou **R$ 900**. A decisão do champion (20/10/2026) é explícita: *ANVISA = UMA VEZ POR PRODUTO*, e ela **já regrediu uma vez** (v0.0.141 — "hook errado corrigido"). A Cotação, no navegador, soma por produto; o hook não.
+| Item | Resultado | Evidência |
+|---|---|---|
+| F1 pedido rastreável com tags, prioridade, equipe, próxima ação | **PASS** | F1.2–F1.6 |
+| F1 pedido deixa evento na Trilha | **PASS** | F1.7 |
+| F1 número repetido é negado | **PASS** | F1.8 |
+| F1 campos obrigatórios exigidos **com o nome** | **PASS** | F1.9–F1.10 |
+| F1 outro vendedor não lê nem cria pedido alheio | **PASS** | F1.12–F1.13 |
+| F2 todo aprovado tem preço, lote mínimo, unidade, fonte e vigência | **PASS** | F2.1 — 0 de 111 faltando |
+| F2 unidades mL/g (emenda 15/10) | **PASS** | F2.3 |
+| F2 conversão kg = qtd × tamanho ÷ 1000 | **PASS** | F2.6 |
+| F2 abaixo do mínimo: sugere mínimo + un + alerta, sem travar | **PASS** | F2.7–F2.10 |
+| F2 exceção sem motivo negada / com motivo registrada | **PASS** | F2.13–F2.15 |
+| F2 produto não aprovado vira não calculável, nomeado | **PASS** | F2.16–F2.17 |
+| **F2 ANVISA uma vez POR PRODUTO (servidor e tela)** | **PASS** | F2.19 + tela 4.246,25 |
+| F2 política ausente não some (revisão de preço) | **PASS** | F2.20 |
+| F2 trilha: no máximo um vigente, e bate com o catálogo | **PASS** | F2.21–F2.22 |
+| **F2 preço conferido por Comercial/técnico e Financeiro** | **NÃO TESTADO** | pendência do champion |
 
-### B. Trilha de preço × catálogo: 81,11 na trilha, 68,25 no catálogo
-O produto `125231` (Hidratante Vegano Standard) tem **uma** linha na trilha com estado `vigente`, de 68,25 para **81,11**, criada em 26/10 18:58:50. No mesmo instante há um `rollback` de 81,11 para 68,25. O catálogo está em **68,25**. Ou seja: o preço efetivo é o do rollback e a linha "vigente" ficou apontando para o valor que foi desfeito.
+## Defeitos corrigidos nesta task
 
-**A causa provável, a confirmar:** ao aprovar, o hook marca `estado='vigente'` e depois desmarca os vigentes anteriores apontando `substituido_por` para o registro **novo**; quando esse registro é desfeito por rollback, ele vira `rollback` — mas a linha anterior continua `substituido` apontando para um registro que não é vigente. A trilha fica sem nenhuma linha vigente de verdade e mantém uma "vigente" que o catálogo não confirma.
+| # | Onde | O que era | O que é |
+|---|---|---|---|
+| A | `calculo_investimento.js` (CREATE+UPDATE) | ANVISA × nº de linhas: R$ 900 para 2 linhas do mesmo produto | ANVISA × nº de produtos distintos |
+| A2 | `src/components/Cotacao.tsx` | mesma falha na tela; Total Geral R$ 450 acima | 1ª linha paga, 2ª mostra R$ 0,00 |
+| B | `pocketbase/hooks/trilha_preco.js` | rollback deixava o revertido como `vigente` (trilha 81,11 × catálogo 68,25) | revertido vira `substituido` com `substituido_por` |
+| C | `calculo_composicao.js` | produto não aprovado → 400 "Failed to create record" | `nao_calculavel` com pendência e nome explicando |
+| D | `Cotacao.tsx`, `FormularioPedido.tsx` | quantidade/tamanho numéricos derrubavam o formulário inteiro | `String(...)` antes de `replace`/`trim`/`parseValor` |
 
-### C. Produto não aprovado: barrado por acidente
-A checagem que importa (produto só entra se `status='aprovado'`) existe e funciona: no caminho completo, a linha vira `nao_calculavel` com `produto_nao_aprovado_ou_inexistente:<id>`. Mas o campo `produto_nome` é **obrigatório** e só é preenchido quando o produto é encontrado — então, pela API, um produto inválido dá **400 "Failed to create record"**, sem dizer o motivo. O vendedor na tela vê a pendência; quem integra pela API vê erro genérico.
+## Dado histórico corrigido — declarado
 
-### O que passou na leitura (PASS)
-| Item | Evidência |
-|---|---|
-| Pedido duplicado negado (índice único parcial ativo) | 400 |
-| Campos obrigatórios exigidos (empresa, contato, intenção, produto) | 400 com o campo nomeado |
-| RLS: vendedor B lê pedido alheio | 200 com **0 itens** |
-| RLS: vendedor B cria pedido em nome de outro | 400 |
-| Conversão `kg = qtd × tam ÷ 1000` (g e mL iguais) | 20 kg para 100 × 200 g |
-| Abaixo do mínimo: sugere o mínimo + alerta, sem travar | mínimo 200 kg ≈ 1000 un |
-| Exceção abaixo do mínimo sem motivo | 400 com a regra dita |
-| Exceção com motivo | 200, `regra_aplicada='excecao_pedido_do_cliente'` |
-| Produto inexistente/não aprovado no cálculo | `nao_calculavel` com pendência nomeada |
-| Catálogo: 111 aprovados vivos, 0 sem campo mínimo, 0 vencidos | conferido no banco |
+O produto `125231` (Hidratante Vegano Standard) tinha uma linha `vigente` de R$ 81,11 desfeita por rollback. Corrigi **pelo caminho oficial** (novo rollback com motivo), que aplicou R$ 68,25 no catálogo e desmarcou o registro: `3sjacso0sqig7ur` → `substituido`, apontando para o rollback novo. **Nenhum preço foi escolhido por mim** — o valor aplicado é o que o próprio catálogo já praticava.
 
-## Resíduos declarados desta análise (nada apagado)
+## Resíduos declarados (nada apagado)
 
-- 2 registros em `composicao` e 1 em `investimento` do cenário `CICLO-T507` (retenção impede apagar).
-- Pedidos `CICLO-T507-A` e `CICLO-T507-INV` arquivados **por ID**.
-- 1 usuário `ENSAIO T507 (vendedor B)` — delete exige superusuário; o Fábio remove no painel.
-
-## Lacuna documental do consultor (continua)
-
-As três SPECs da Fase 5 (5-001, 5-002, 5-003) **não estão em `04_fase-atual/specs/`**.
+- Pedidos `CICLO-T507-*` arquivados por ID; `CICLO-T507-DEMO` fica **vivo** para o teste do champion.
+- Registros em `composicao` e `investimento` do cenário — retenção impede apagar.
+- Usuários `ENSAIO T507`/`ENSAIO T508` — delete exige superusuário; o Fábio remove no painel.
