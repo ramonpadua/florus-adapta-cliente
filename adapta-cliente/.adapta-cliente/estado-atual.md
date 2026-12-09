@@ -1,20 +1,21 @@
 # Estado atual — Adapta Cliente
 
 - fase: **5 — liberada em 07/12/2026** (F4 aprovada com ressalvas: `05_entregas/fase-4/check-fase-4.md`)
-- task_id: **T-F5-06 — Avaliar qualidade comercial e regulatória** — **AGUARDANDO TESTE HUMANO**
+- task_id: **T-F5-06 — Avaliar qualidade comercial e regulatória** — **CONCLUÍDA**
 - champion: Fábio
 - spec: **SPEC-5-002** (Guardião de qualidade). Continua **ausente de `04_fase-atual/specs/`** — as três SPECs da Fase 5 não estão no repositório do cliente (ver observação abaixo).
-- etapa: **aguardando_teste_humano**
+- etapa: **concluida**
 - autorizacao_implementacao: **confirmada 09/12/2026 09:22** — *"T-F5-06: pendência crítica bloqueia o envio e a lista vai para gestor e Regulatório. Autorizo implementar."* As duas definições são dele: **(1) pendência crítica BLOQUEIA o envio; (2) a lista é do gestor e do Regulatório.**
-- teste_humano: **pendente**
-- verificacao_automatica: **passou** — `scripts/tf5006-tdd.py` **22/22** (lista, acesso por papel, só leitura); `scripts/tf5006-trava-tdd.py` **21/21** (RED bloqueia / GREEN passa, na proposta montada pelo motor real); `scripts/tf5006-prova-tela.py` **19/19** (gestor, Regulatório e vendedor na tela real, contraste e zero erro de runtime). Regressões: **22/22** (T-F5-05 TDD), **22/22** (T-F5-05 tela), **37/37** (T-F5-04), **23/23** (T-F5-03), **27/27** (T-F5-02). QA do Skip verde na v0.0.317.
-- aprendizado: pendente
-- ultima_acao: T-F5-06 **implementada** (v0.0.316–317). Rota `/guardiao-qualidade` (leitura, gestor+admin e área Regulatório; vendedor recebe 403), hook `guardiao_envio.js` (trava no CREATE de `envios`, reavaliando o conteúdo **no dia do envio**) e tela **Qualidade** no menu.
-- proxima_acao: **aguardar o teste humano do champion** (4 passos) e o aceite.
+- teste_humano: **aprovado 09/12/2026 09:39** — *"Os 4 passos da T-F5-06 deram certo. Pode concluir."* (passo 1 menu; passo 2 a regra em vigor; passo 3 os números 24/2/22; passo 4 a lista dos bloqueados com dono)
+- aceite: **"Os 4 passos da T-F5-06 deram certo. Pode concluir."** — 09/12/2026 09:39.
+- verificacao_automatica: **passou, revalidada do zero antes da conclusão** — `scripts/tf5006-tdd.py` **22/22** (lista, acesso por papel, só leitura); `scripts/tf5006-trava-tdd.py` **21/21** (RED bloqueia / GREEN passa, na proposta montada pelo motor real); `scripts/tf5006-prova-tela.py` **19/19** (gestor, Regulatório e vendedor na tela real, contraste e zero erro de runtime). Regressões: **22/22** (T-F5-05 TDD), **22/22** (T-F5-05 tela), **37/37** (T-F5-04), **23/23** (T-F5-03), **27/27** (T-F5-02). QA do Skip verde na v0.0.317.
+- aprendizado: capturado:06_notas/aprendizado-continuo/AP-2026-12-09-0939-registro-sem-propriedades-e-limpeza-por-criterio.md
+- ultima_acao: T-F5-06 **CONCLUÍDA** (v0.0.317). Fase 5 em **6/10 (60%)**. Tela **Qualidade** (só leitura), rota `/guardiao-qualidade` (gestor+admin e área Regulatório; vendedor 403) e trava no CREATE de `envios` reavaliando o conteúdo no dia do envio. Primeira leitura: 24 documentos, 2 com pendência, 22 limpos. Nenhuma migration.
+- proxima_acao: **aguardar autorização do champion** para abrir a próxima task — a **T-F5-07** (revalidar entrada, catálogo e cálculo) é a seguinte na ordem e está elegível; **T-F5-08** também. **T-F5-09** e **T-F5-10** seguem condicionadas. Nenhuma abre sozinha. **Pendentes com ele, sem bloquear:** arquivar os pedidos de demonstração quando quiser; preencher os responsáveis das 9 áreas restantes; nome correto no `HND-2026-0014`; conteúdo dos 5 blocos do folder (é o que mantém os 2 folders bloqueados no guardião).
 - regra: uma task por vez; a T-F5-06 é **candidata**: não há rotina, agente, agendamento nem conector. Sem fonte acessível, a verificação **falha** — nunca diz "tudo certo".
 - continuidade: preservar a versão vigente (**0.0.317**); o código vinculado ao repositório é anterior.
 - F4: encerrada com ressalvas por decisão do consultor em 07/12/2026, em `05_entregas/fase-4/check-fase-4.md`.
-- atualizado_em: 2026-12-09T09:42:00-03:00
+- atualizado_em: 2026-12-09T09:55:00-03:00
 
 ## T-F5-06 — a lacuna documental que preciso declarar
 
@@ -32,12 +33,13 @@ não consegue ler o critério que eu segui. Pendência do consultor: publicar as
 | Lista (leitura) | `pocketbase/hooks/guardiao_qualidade.js` — rota `/guardiao-qualidade` |
 | Trava no envio | `pocketbase/hooks/guardiao_envio.js` — nega o CREATE de `envios` com pendência crítica |
 | Tela | `src/components/QualidadeConteudo.tsx` — menu **Qualidade** |
-| Prova | `scripts/tf5006-tdd.py` **22/22** · `scripts/tf5006-trava-tdd.py` **21/21** · `scripts/tf5006-prova-tela.py` **19/19** |
+| Prova | `scripts/tf5006-tdd.py` **22/22** · `scripts/tf5006-trava-tdd.py` **21/21** · `scripts/tf5006-prova-tela.py` **19/19** · relatório `05_entregas/T-F5-06-guardiao-qualidade.md` |
 | Imagens | `artifacts/tf5006-como-1-menu.png`, `-2-resumo.png`, `-3-bloqueiam.png` |
 
 ### Regras duráveis que saíram desta task
 - **A trava reavalia no dia do envio, não confia no carimbo.** `pendencias_envio` foi gravado na montagem; entre montar e enviar um bloco pode vencer. O hook lê o conteúdo de novo.
 - **Falha de leitura não vira "tudo certo".** Se a base de conteúdo não responde, a verificação falha com motivo — nunca devolve lista vazia.
+- **Não avaliado ≠ aprovado.** Bloco sem registro de conteúdo, ou com conteúdo em `pendente_aprovacao`, é **crítico** — nunca ausência.
 - **A área Regulatório não tem papel próprio** (não existe papel de área): o acesso é decidido pelo servidor entre gestor/admin e `areas='regulatorio'`, e o vendedor recebe 403 em português.
 - **O folder só mostra os 5 blocos oficiais** (`capa`, `linhas`, `produtos_destaque`, `alegacoes`, `contato`) e recusa conteúdo com falta de texto/fonte/vigência na própria montagem — o guardião não substitui essa regra, ele a confere no envio.
 
@@ -73,6 +75,11 @@ não consegue ler o critério que eu segui. Pendência do consultor: publicar as
 **A trava não mora na tela nem na RLS:** `pedidos` aceita escrita de qualquer pessoa autenticada
 desde a migration 0001, então a condição de encerrar é verificada no hook. A tela só repete o que o
 servidor respondeu — esconder botão não é trava.
+
+**Três defeitos meus corrigidos nesta task:** funções declaradas fora dos callbacks (o JSVM do
+PocketBase executa cada callback em pool separado; tudo foi reescrito inline em dois arquivos); a
+data-calendário convertida no fuso do Brasil, que fazia o aceite de 08/12 aparecer como **07/12**; e
+"Valor conferido: R$ 0,00" em pedido sem proposta, que é afirmar zero.
 
 ## T-F5-03 — o que ficou
 
